@@ -1,7 +1,6 @@
 ---
 name: wp-client-queries-compile
 description: Use when the user wants the binder's (or group's) already-recorded client queries turned into output — "send the query list to the client", "compile the outstanding queries into a letter", "draft the information request from what's recorded", or "just show me what's outstanding as a table". Correspondence by default; table/other format on request; marks queries sent only on confirmation.
-kind: recipe
 ---
 
 # wp-client-queries-compile — Draft Queries

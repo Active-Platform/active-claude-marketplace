@@ -1,7 +1,6 @@
 ---
 name: wp-find-and-file
 description: Use when the user wants to file away what the firm already holds for a client — "file the documents we have for Behemoth", "sweep the inbox/SharePoint and put things on the binder", "tidy up unfiled client docs". Holdings-driven; no client interaction.
-kind: recipe
 ---
 
 # wp-find-and-file — File what we already hold

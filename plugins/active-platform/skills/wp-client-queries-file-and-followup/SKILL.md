@@ -1,7 +1,6 @@
 ---
 name: wp-client-queries-file-and-followup
 description: Use when the user wants to file client responses and chase what's still outstanding on a binder or client group — "file the client's reply and follow up", "process this email and update the queries", "chase the outstanding queries", "check for replies and remind whoever hasn't answered". Files one open email or scans for everything unfiled, advances the matching queries, then optionally drafts a follow-up. Schedulable.
-kind: recipe
 ---
 
 # wp-client-queries-file-and-followup — File & Follow-up

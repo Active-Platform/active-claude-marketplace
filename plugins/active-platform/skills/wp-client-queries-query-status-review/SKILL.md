@@ -1,7 +1,6 @@
 ---
 name: wp-client-queries-query-status-review
 description: Building block for the client-queries recipes; before drafting, reconcile the recorded status of a binder's (or group's) open queries against their own recorded evidence — promote not-ready items to ReadyToSend and mark looks-answered items Resolved, in two batched tables. Invoke directly only for a standalone status tidy-up; recipes chain it before query-compile.
-kind: skill
 user-invocable: false
 ---
 

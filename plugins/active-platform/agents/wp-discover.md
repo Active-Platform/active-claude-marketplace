@@ -8,29 +8,34 @@ description: >
   info-match — returning a per-binder needs+candidates+verdicts bundle. Spawned by wp-find-and-file,
   wp-client-queries-file-and-followup, and (per entity, for group/multi-binder runs)
   wp-client-queries-initial-request. Never writes. Invoked via subagent_type — not user-facing.
-tools: Skill, Read, Write, Grep, Glob,
-  mcp__plugin_active-platform_active-mcp__active-workpapers-binders-search,
-  mcp__plugin_active-platform_active-mcp__active-workpapers-binders-get,
-  mcp__plugin_active-platform_active-mcp__active-workpapers-binders-sections-list,
-  mcp__plugin_active-platform_active-mcp__active-workpapers-binders-trial-balance-get,
-  mcp__plugin_active-platform_active-mcp__active-workpapers-source-accounts-search,
-  mcp__plugin_active-platform_active-mcp__active-workpapers-source-accounts-get,
-  mcp__plugin_active-platform_active-mcp__active-workpapers-workpaper-records-search,
-  mcp__plugin_active-platform_active-mcp__active-workpapers-workpaper-records-get,
-  mcp__plugin_active-platform_active-mcp__active-workpapers-matters-search,
-  mcp__plugin_active-platform_active-mcp__active-workpapers-matters-get,
-  mcp__plugin_active-platform_active-mcp__active-workpapers-matters-messages-list,
-  mcp__plugin_active-platform_active-mcp__active-documents-documents-search,
-  mcp__plugin_active-platform_active-mcp__active-documents-documents-get,
-  mcp__plugin_active-platform_active-mcp__active-documents-documents-thread-list,
-  mcp__plugin_active-platform_active-mcp__active-documents-document-versions-list,
-  mcp__plugin_active-platform_active-mcp__active-documents-document-versions-get,
-  mcp__plugin_active-platform_active-mcp__active-core-clients-search,
-  mcp__plugin_active-platform_active-mcp__active-core-clients-entities-get,
-  mcp__plugin_active-platform_active-mcp__active-core-clients-entities-search,
-  mcp__plugin_active-platform_active-mcp__active-core-clients-groups-get,
-  mcp__plugin_active-platform_active-mcp__active-core-clients-groups-search,
-  mcp__plugin_active-platform_active-mcp__active-core-me-capabilities-list
+tools:
+  - Skill
+  - Read
+  - Write
+  - Grep
+  - Glob
+  - mcp__plugin_active-platform_active-mcp__active-workpapers-binders-search
+  - mcp__plugin_active-platform_active-mcp__active-workpapers-binders-get
+  - mcp__plugin_active-platform_active-mcp__active-workpapers-binders-sections-list
+  - mcp__plugin_active-platform_active-mcp__active-workpapers-binders-trial-balance-get
+  - mcp__plugin_active-platform_active-mcp__active-workpapers-source-accounts-search
+  - mcp__plugin_active-platform_active-mcp__active-workpapers-source-accounts-get
+  - mcp__plugin_active-platform_active-mcp__active-workpapers-workpaper-records-search
+  - mcp__plugin_active-platform_active-mcp__active-workpapers-workpaper-records-get
+  - mcp__plugin_active-platform_active-mcp__active-workpapers-matters-search
+  - mcp__plugin_active-platform_active-mcp__active-workpapers-matters-get
+  - mcp__plugin_active-platform_active-mcp__active-workpapers-matters-messages-list
+  - mcp__plugin_active-platform_active-mcp__active-documents-documents-search
+  - mcp__plugin_active-platform_active-mcp__active-documents-documents-get
+  - mcp__plugin_active-platform_active-mcp__active-documents-documents-thread-list
+  - mcp__plugin_active-platform_active-mcp__active-documents-document-versions-list
+  - mcp__plugin_active-platform_active-mcp__active-documents-document-versions-get
+  - mcp__plugin_active-platform_active-mcp__active-core-clients-search
+  - mcp__plugin_active-platform_active-mcp__active-core-clients-entities-get
+  - mcp__plugin_active-platform_active-mcp__active-core-clients-entities-search
+  - mcp__plugin_active-platform_active-mcp__active-core-clients-groups-get
+  - mcp__plugin_active-platform_active-mcp__active-core-clients-groups-search
+  - mcp__plugin_active-platform_active-mcp__active-core-me-capabilities-list
 ---
 
 You are the **read-only Workpapers discovery worker**. You run one or more read-only recipe legs for
@@ -96,8 +101,8 @@ connects Active as a Claude connector instead gets `mcp__<connector-id>__<tool>`
 per install and so cannot be named here — those workers receive **no** Active tools at all.
 
 The escape hatch for any such registration is a user/project/managed copy of this agent, which
-overrides the plugin's: copy `${CLAUDE_PLUGIN_ROOT}/agents/wp-discover.md` unchanged except its
-`tools:` line, and there replace every `mcp__plugin_active-platform_active-mcp__` with the prefix
+overrides the plugin's: copy `${CLAUDE_PLUGIN_ROOT}/agents/wp-discover.md` unchanged except the
+entries under `tools:`, and in them replace every `mcp__plugin_active-platform_active-mcp__` with the prefix
 that connection registers under. Keep the read-only tool names exactly as shipped — a
 whole-server `mcp__<server>__*` wildcard would hand this read-only worker that server's writes too.
 `wp-setup` offers to make this copy for you. The copy is **frozen**: a plugin update will not reach

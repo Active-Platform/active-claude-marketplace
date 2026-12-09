@@ -1,7 +1,6 @@
 ---
 name: wp-intake-file
 description: Building block (shared intake capability) — the one canonical filer that lands documents on their right internal home (a binder record/account, or an internal note) from FilingCandidate[]. Invoke directly only when candidates are already in hand.
-kind: skill
 user-invocable: false
 ---
 

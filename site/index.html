@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Active Agent Setup</title>
+<meta name="description" content="Connect your firm's AI agent to Active: step-by-step setup guides, and a prompt your agent can follow to set itself up.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
@@ -78,6 +79,7 @@ h3 { font-size: 1.05rem; font-weight: var(--h3-weight); }
 p { margin: 0; }
 strong { font-weight: 500; color: var(--ink); }
 code, pre, .mono { font-family: var(--font-mono); }
+p code, li code { overflow-wrap: anywhere; }
 a { color: var(--link); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.18em; }
 a:hover { color: var(--accent-ink); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -241,9 +243,10 @@ button { font: inherit; }
 
 .qa { border-top: 1px solid var(--rule); }
 .qa details { border-bottom: 1px solid var(--rule); }
-.qa summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 0.9rem 0.25rem; color: var(--ink); font-weight: 500; }
+.qa summary { cursor: pointer; list-style: none; display: block; position: relative; padding: 0.9rem 2.25rem 0.9rem 0.25rem; color: var(--ink); font-weight: 500; }
 .qa summary::-webkit-details-marker { display: none; }
-.qa summary::after { content: "+"; color: var(--accent-ink); font-weight: 400; font-size: 1.25rem; line-height: 1; }
+/* Positioned, not a flex item: as flex items, inline code in a question would split it into spaced-out pieces. */
+.qa summary::after { content: "+"; position: absolute; top: 0.9rem; right: 0.25rem; color: var(--accent-ink); font-weight: 400; font-size: 1.25rem; line-height: 1; }
 .qa details[open] summary::after { content: "\2212"; }
 .qa .answer { padding: 0 0.25rem 1rem; display: flex; flex-direction: column; gap: 0.6rem; max-width: 46rem; }
 .qa .answer ul { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.3rem; }
@@ -258,7 +261,6 @@ button { font: inherit; }
 .card-links a, .linkbtn { color: var(--band-ink); }
 .linkbtn { background: none; border: 0; padding: 0; cursor: pointer; font-size: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.18em; }
 .linkbtn:hover { color: var(--accent); }
-.card-note { font-size: 0.8125rem; border-top: 1px solid var(--band-rule); padding-top: 0.8rem; }
 .details { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 0.9rem; }
 .details h3 { text-transform: uppercase; font-weight: 400; letter-spacing: 0.02em; }
 
@@ -313,7 +315,6 @@ button { font: inherit; }
           <a href="prompt.md" target="_blank" rel="noopener">Read the instructions</a>
           <button type="button" class="linkbtn" id="copy-full">Copy full instructions</button>
         </div>
-        <p class="card-note">Pre-release: the prompt's address isn't live yet, so agents can't fetch it. Until it is, use <strong>Copy full instructions</strong> and paste those instead.</p>
       </aside>
     </div>
   </section>
@@ -355,17 +356,6 @@ button { font: inherit; }
       </div>
       <div class="grid vendors">
 
-        <div class="agent vendor" data-vendor="microsoft">
-          <h3>Microsoft</h3>
-          <ul class="subguides">
-            <li>
-              <a href="#copilot-studio"><b>Copilot Studio</b><span>Build an agent for your team in Microsoft’s low-code studio, then publish it to Teams and Microsoft 365 Copilot.</span><span class="sub-meta"><span class="pill good">Available</span><span class="go">View Guide &rarr;</span></span></a>
-            </li>
-            <li>
-              <div class="sub-soon"><b>Microsoft 365 Copilot</b><span>The Active plugin for Copilot Cowork and Chat, added once by your Microsoft 365 admin.</span><span class="sub-meta"><span class="pill soon">Coming Soon</span></span></div>
-            </li>
-          </ul>
-        </div>
         <div class="agent vendor" data-vendor="anthropic">
           <h3>Anthropic</h3>
           <ul class="subguides">
@@ -381,7 +371,18 @@ button { font: inherit; }
               <a href="#codex"><b>Codex</b><span>The Active plugin in the Codex app or CLI, from the same marketplace as Claude.</span><span class="sub-meta"><span class="pill good">Available</span><span class="go">View Guide &rarr;</span></span></a>
             </li>
             <li>
-              <a href="#chatgpt"><b>ChatGPT</b><span>Active as a plugin in ChatGPT on the web, added for your Business or Enterprise workspace.</span><span class="sub-meta"><span class="pill beta">Beta</span><span class="go">View Guide &rarr;</span></span></a>
+              <a href="#chatgpt"><b>ChatGPT</b><span>Active as a plugin in ChatGPT on the web, added for your Business, Enterprise or Edu workspace.</span><span class="sub-meta"><span class="pill beta">Beta</span><span class="go">View Guide &rarr;</span></span></a>
+            </li>
+          </ul>
+        </div>
+        <div class="agent vendor" data-vendor="microsoft">
+          <h3>Microsoft</h3>
+          <ul class="subguides">
+            <li>
+              <a href="#copilot-studio"><b>Copilot Studio</b><span>Build an agent for your team in Microsoft’s low-code studio, then publish it to Teams and Microsoft 365 Copilot.</span><span class="sub-meta"><span class="pill good">Available</span><span class="go">View Guide &rarr;</span></span></a>
+            </li>
+            <li>
+              <div class="sub-soon"><b>Microsoft 365 Copilot</b><span>The Active plugin for Copilot Cowork and Chat, added once by your Microsoft 365 admin.</span><span class="sub-meta"><span class="pill soon">Coming Soon</span></span></div>
             </li>
           </ul>
         </div>
@@ -473,294 +474,6 @@ button { font: inherit; }
 
 <!-- Guide view: one data-guide block per live agent, chosen by the hash -->
 <div id="view-guide" hidden>
-
-
-  <div data-guide="copilot-studio" hidden>
-  <section class="band guide-hero" aria-labelledby="cs-title">
-    <div class="inner">
-      <a class="back" href="#agents"><span aria-hidden="true">&larr;</span> All Agents</a>
-      <div class="eyebrow">Microsoft</div>
-      <nav class="guide-tabs" aria-label="Microsoft guides">
-        <a href="#copilot-studio" aria-current="page">Copilot Studio</a>
-        <span class="soon">Microsoft 365 Copilot <span class="pill">Coming Soon</span></span>
-      </nav>
-      <h1 id="cs-title">Copilot Studio <em>+ Active</em></h1>
-      <p>Build an agent for your team in Microsoft Copilot Studio and give it the Active tools. Copilot Studio registers itself with Active, so you don&#39;t need a client ID or secret. Each person signs in with their own Active login.</p>
-      <div class="guide-tags">
-        <span class="pill">Low-Code</span>
-        <span class="pill">Cloud</span>
-        <span class="pill">Shared With Your Team</span>
-        <span class="pill">About 10 Minutes</span>
-      </div>
-      <div class="guide-links">
-        <a href="https://copilotstudio.microsoft.com/">Open Copilot Studio</a>
-        <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent">Microsoft Learn: Connect an MCP Server</a>
-        <a href="https://active-help.businessfitness.com/en/">Active Support Centre</a>
-      </div>
-    </div>
-  </section>
-
-  <div class="layout">
-    <nav class="toc" aria-label="On this page">
-      <div class="toc-title">On This Page</div>
-      <div class="toc-groups">
-        <a href="#cs-before">Before You Start</a>
-        <a href="#cs-quick">Quick Start</a>
-        <a href="#cs-instructions">Agent Instructions</a>
-        <a href="#cs-prompts">Example Prompts</a>
-        <a href="#cs-tips">Tips</a>
-        <a href="#cs-faq">FAQ</a>
-        <a href="#cs-trouble">Troubleshooting</a>
-      </div>
-      <div class="toc-server">
-        <span class="eyebrow">Server URL</span>
-        <code>https://mcp.businessfitness.com/</code>
-      </div>
-    </nav>
-
-    <div class="wrap">
-
-      <section id="cs-before" aria-labelledby="cs-before-title">
-        <h2 id="cs-before-title">Before You Start</h2>
-        <ul class="checklist">
-          <li><strong>Copilot Studio</strong><span>Access to Copilot Studio, with permission to create agents in a Power Platform environment. New agents use Copilot Credits.</span></li>
-          <li><strong>An Active login</strong><span>Your firm uses Active and has AI access turned on. Your licence decides which tools appear.</span></li>
-          <li><strong>Data policy</strong><span>Your Power Platform admin allows MCP connectors in the environment you build in.</span></li>
-        </ul>
-      </section>
-
-      <section id="cs-quick" aria-labelledby="cs-quick-title">
-        <h2 id="cs-quick-title">Quick Start</h2>
-        <p>Copilot Studio has two kinds of agent, and they add Active in slightly different places. <span class="ui">New agent</span> creates the newer kind. <span class="ui">Agent (Standard)</span> is under the arrow next to it. Pick yours:</p>
-        <div class="seg" role="group" aria-label="Agent type">
-          <button type="button" id="kind-new" data-kind="new" aria-pressed="true">New Agent</button>
-          <button type="button" id="kind-standard" data-kind="standard" aria-pressed="false">Standard Agent</button>
-        </div>
-        <p>You'll paste these three values when you add Active. The agent reads the description to decide when to call Active, so paste it as written.</p>
-        <div class="fields">
-          <div class="field"><span>Server name</span><div class="value"><code id="f-name">Active</code><button type="button" class="copy" data-copy="f-name">Copy</button></div></div>
-          <div class="field"><span>Server description</span><div class="value"><div id="f-desc">Active is the practice platform for accounting firms. Use these tools to find and update clients, client groups, offices and people; search, upload and version client documents; and work with Active Workpapers binders, trial balances, worksheets and client queries.</div><button type="button" class="copy" data-copy="f-desc">Copy</button></div></div>
-          <div class="field"><span>Server URL</span><div class="value"><code id="f-url">https://mcp.businessfitness.com/</code><button type="button" class="copy" data-copy="f-url">Copy</button></div></div>
-        </div>
-
-        <ol class="steps" data-kind-list="new">
-          <li>
-            <div class="step-body">
-              <h3>Create the agent</h3>
-              <p>In <a href="https://copilotstudio.microsoft.com/">Copilot Studio</a>, go to <span class="ui">Agents</span> and select <span class="ui">New agent</span>. Type a name over <span class="ui">Untitled Agent</span> at the top of the page.</p>
-            </div>
-          </li>
-          <li>
-            <div class="step-body">
-              <h3>Add the Active server</h3>
-              <ol>
-                <li>On the right of the <span class="ui">Build</span> page, select <span class="ui">+</span> next to <span class="ui">Tools</span>.</li>
-                <li>In <span class="ui">Add a tool</span>, select <span class="ui">+ Add</span>, then <span class="ui">Model Context Protocol (MCP)</span>.</li>
-                <li>Paste the server name, description and URL from above.</li>
-                <li>For <span class="ui">Authentication</span>, select <span class="ui">OAuth 2.0</span>. Leave <span class="ui">Configuration type</span> on <span class="ui">Dynamic (with discovery)</span>.</li>
-                <li>Select <span class="ui">Add</span>. Copilot Studio registers itself with Active, which takes up to 30 seconds.</li>
-              </ol>
-            </div>
-          </li>
-          <li>
-            <div class="step-body">
-              <h3>Connect your Active account</h3>
-              <ol>
-                <li>In <span class="ui">Select a connection</span>, open the <span class="ui">Not connected</span> list and select <span class="ui">Create new connection</span>, then <span class="ui">Create</span>.</li>
-                <li>A pop-up window opens at <code>identity.businessfitness.com.au</code>. Select <span class="ui">Sign in with Microsoft</span>, or enter your email and select <span class="ui">Next</span>.</li>
-                <li>If your login belongs to more than one firm, choose the firm.</li>
-                <li>Active asks whether <span class="ui">Credential Manager</span> can access your Active account. Select <span class="ui">Allow access</span>.</li>
-                <li>Back in Copilot Studio, the connection shows <span class="ui">Active</span>. Select <span class="ui">Add</span>.</li>
-              </ol>
-              <p class="note">The sign-in opens in a pop-up. If nothing opens and Copilot Studio shows <span class="ui">Deleting connection</span>, allow pop-ups for copilotstudio.microsoft.com and select <span class="ui">Create</span> again.</p>
-            </div>
-          </li>
-          <li>
-            <div class="step-body">
-              <h3>Add instructions, save and test</h3>
-              <ol>
-                <li>Paste the <a href="#cs-instructions">agent instructions</a> into <span class="ui">Instructions</span> on the <span class="ui">Build</span> page.</li>
-                <li>Select <span class="ui">Save</span> in the top bar. The first save takes about 30 seconds.</li>
-                <li>Open the <span class="ui">Preview</span> tab and ask:</li>
-              </ol>
-              <div class="prompt"><div><b>Who am I?</b><span id="cs-first">Who am I, and which offices and teams do I belong to?</span></div><button type="button" class="copy" data-copy="cs-first">Copy</button></div>
-              <p>The answer shows <span class="ui">Used tool: active-core-me-get</span>, then your name, role, offices and teams from Active.</p>
-            </div>
-          </li>
-          <li>
-            <div class="step-body">
-              <h3>Publish to your team</h3>
-              <p>Select <span class="ui">+</span> next to <span class="ui">Channels</span> on the <span class="ui">Build</span> page to add Teams and Microsoft 365 Copilot, then select <span class="ui">Publish</span>. Each person signs in to Active the first time the agent needs it, and sees only their own Active access, as long as the Active tool uses <a href="#cs-tips">end-user credentials</a>.</p>
-            </div>
-          </li>
-        </ol>
-
-        <ol class="steps" data-kind-list="standard" hidden>
-          <li>
-            <div class="step-body">
-              <h3>Create the agent</h3>
-              <p>In <a href="https://copilotstudio.microsoft.com/">Copilot Studio</a>, go to <span class="ui">Agents</span>, select the arrow next to <span class="ui">New agent</span>, then <span class="ui">Agent (Standard)</span>. Name it and select <span class="ui">Create</span>. Wait until the agent finishes setting up.</p>
-            </div>
-          </li>
-          <li>
-            <div class="step-body">
-              <h3>Add the Active server</h3>
-              <ol>
-                <li>On the <span class="ui">Overview</span> page, under <span class="ui">Tools</span>, select <span class="ui">Add tool</span>.</li>
-                <li>Under <span class="ui">Create new</span>, select <span class="ui">Model Context Protocol</span>.</li>
-                <li>Paste the server name, description and URL from above.</li>
-                <li>For <span class="ui">Authentication</span>, select <span class="ui">OAuth 2.0</span>. Leave <span class="ui">Type</span> on <span class="ui">Dynamic discovery</span>.</li>
-                <li>Select <span class="ui">Create</span>. Copilot Studio registers itself with Active, which takes up to 30 seconds.</li>
-              </ol>
-            </div>
-          </li>
-          <li>
-            <div class="step-body">
-              <h3>Connect your Active account</h3>
-              <ol>
-                <li>Under <span class="ui">Connection</span>, select <span class="ui">Create new connection</span>. If you already connected Active for another agent, that connection is picked for you and you can skip to the last step.</li>
-                <li>In the pop-up window, sign in to Active and choose your firm if asked.</li>
-                <li>When Active asks whether <span class="ui">Credential Manager</span> can access your Active account, select <span class="ui">Allow access</span>.</li>
-                <li>Select <span class="ui">Add and configure</span>.</li>
-              </ol>
-              <p>The Active tool page opens with every Active tool your login can use, each with its own switch.</p>
-            </div>
-          </li>
-          <li>
-            <div class="step-body">
-              <h3>Add instructions and test</h3>
-              <ol>
-                <li>On the <span class="ui">Overview</span> page, select <span class="ui">Edit</span> next to <span class="ui">Instructions</span> and paste the <a href="#cs-instructions">agent instructions</a>.</li>
-                <li>In <span class="ui">Test your agent</span>, ask <em>Who am I, and which offices and teams do I belong to?</em></li>
-              </ol>
-              <p>The activity map shows the agent calling Active, then your name, role, offices and teams.</p>
-            </div>
-          </li>
-          <li>
-            <div class="step-body">
-              <h3>Publish to your team</h3>
-              <p>Add Teams and Microsoft 365 Copilot on the <span class="ui">Channels</span> page, then select <span class="ui">Publish</span>. Each person signs in to Active the first time the agent needs it, as long as the Active tool uses <a href="#cs-tips">end-user credentials</a>.</p>
-            </div>
-          </li>
-        </ol>
-
-        <p class="note"><strong>Active already added in your environment?</strong> Copilot Studio saves the server for the whole environment, so adding it again fails with <em>A custom connector with display name 'Active' already exists in the environment</em>. Instead, in <span class="ui">Add a tool</span>, filter by <span class="ui">Model Context Protocol</span> and pick <span class="ui">Active</span>.</p>
-        <p class="note"><strong>Why does it say Credential Manager?</strong> That is the name Copilot Studio registers under when it connects to Active. The access screen also says access goes to <code>global.consent.azure-apim.net</code>, which is Microsoft's sign-in service for Power Platform connectors. Both are expected. Leave the access boxes ticked: the agent's tools need them, and your Active licence still limits what it can do.</p>
-      </section>
-
-      <section id="cs-instructions" aria-labelledby="cs-instructions-title">
-        <h2 id="cs-instructions-title">Agent Instructions</h2>
-        <p>Paste these into the <span class="ui">Instructions</span> box on your agent's <span class="ui">Overview</span> page, then add your firm's own rules.</p>
-        <div class="codeblock">
-          <header><span>Instructions</span><button type="button" class="copy" data-copy="instructions">Copy</button></header>
-          <pre id="instructions">You help staff at our accounting firm work in Active.
-
-- Use the Active tools for any question about our clients, client groups, offices, people, documents or Workpapers binders.
-- If a name matches more than one client, list the matches and ask which one the user means.
-- Before you create, update, upload or delete anything in Active, show what will change and ask the user to confirm.
-- Never invent client details. If a tool returns nothing, say so.</pre>
-        </div>
-      </section>
-
-      <section id="cs-prompts" aria-labelledby="cs-prompts-title">
-        <h2 id="cs-prompts-title">Example Prompts</h2>
-        <p>Use these in the test pane, or add them as conversation starters on the agent's <span class="ui">Overview</span> page.</p>
-        <div class="prompts" data-prompts></div>
-      </section>
-
-      <section id="cs-tips" aria-labelledby="cs-tips-title">
-        <h2 id="cs-tips-title">Tips</h2>
-        <ul class="tips">
-          <li>Leave the Active tool's <span class="ui">Authentication</span> setting on <span class="ui">End user credentials</span>, the default. With <span class="ui">Maker-provided credentials</span>, everyone who uses the agent acts in Active as you, and can see and change anything you can.</li>
-          <li>Keep the server description specific. Copilot Studio uses it to decide whether a question is for Active.</li>
-          <li>Turn off web search so answers about clients come only from Active: remove <span class="ui">Search all websites</span> under <span class="ui">Knowledge</span> on a new agent, or turn off <span class="ui">Web Search</span> on a Standard agent's <span class="ui">Overview</span>.</li>
-          <li>On a Standard agent, open the Active tool to switch single tools on or off. For a read-only agent, turn off the tools that create, update, upload or delete.</li>
-          <li>The agent only gets the tools your Active licence allows. People with different licences can see different tools in the same agent.</li>
-          <li>Test with a login that has the same access as the people who will use the agent, not only an administrator.</li>
-          <li>Name clients in full. "Acme Pty Ltd" finds one client faster than "Acme".</li>
-        </ul>
-      </section>
-
-      <section id="cs-faq" aria-labelledby="cs-faq-title">
-        <h2 id="cs-faq-title">FAQ</h2>
-        <div class="qa">
-          <details>
-            <summary>Do I need a client ID or secret from Active?</summary>
-            <div class="answer"><p>No. With <span class="ui">Dynamic (with discovery)</span>, called <span class="ui">Dynamic discovery</span> on a Standard agent, Copilot Studio reads Active's sign-in details from the server and registers itself. Active only accepts these registrations from Copilot Studio's own sign-in callback.</p></div>
-          </details>
-          <details>
-            <summary>What can the agent see?</summary>
-            <div class="answer"><p>Only what the signed-in person can see in Active. Every call is checked against that person's access and your firm's Active licence. Someone who can't open a client in Active can't reach it through the agent either. This holds while the Active tool uses end-user credentials, the default. If the maker switches it to their own credentials, everyone acts as the maker.</p></div>
-          </details>
-          <details>
-            <summary>Can the agent change records in Active?</summary>
-            <div class="answer"><p>Yes, if your licence includes the tools that create and update records. Those tools act on live data. Use the agent instructions above so the agent asks before it changes anything, or turn the tools off for a read-only agent.</p></div>
-          </details>
-          <details>
-            <summary>Which firm does the agent connect to?</summary>
-            <div class="answer"><p>The firm you choose when you sign in. Each person who uses the agent signs in and chooses for themselves. To change firm, delete the connection and sign in again.</p></div>
-          </details>
-          <details>
-            <summary>Do our data policies apply?</summary>
-            <div class="answer"><p>Yes. Copilot Studio reaches MCP servers through Power Platform connectors, so your environment's data policies govern the Active connection. Ask your Power Platform admin to place it in the right data policy group.</p></div>
-          </details>
-          <details>
-            <summary>How do I disconnect?</summary>
-            <div class="answer">
-              <ul>
-                <li>Remove the Active tool from the agent, or delete the connection in Power Platform.</li>
-                <li>To revoke access from Active's side, open <a href="https://identity.businessfitness.com.au/Manage/ConnectedApps">Connected Apps</a> in your Active account and remove <span class="ui">Credential Manager</span>, the name Copilot Studio uses.</li>
-              </ul>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section id="cs-trouble" aria-labelledby="cs-trouble-title">
-        <h2 id="cs-trouble-title">Troubleshooting</h2>
-        <div class="qa">
-          <details>
-            <summary>No tools appear after I add Active</summary>
-            <div class="answer">
-              <ul>
-                <li>Check the server URL is exactly <code>https://mcp.businessfitness.com/</code>, starting with https.</li>
-                <li>Make sure you selected <span class="ui">Add</span> (or <span class="ui">Add and configure</span>) after the connection showed <span class="ui">Active</span>.</li>
-                <li>On a Standard agent, open the Active tool and select <span class="ui">Refresh connector</span>.</li>
-              </ul>
-            </div>
-          </details>
-          <details>
-            <summary>Copilot Studio can't create the tool</summary>
-            <div class="answer"><p>Check that <span class="ui">Authentication</span> is <span class="ui">OAuth 2.0</span> and the type is <span class="ui">Dynamic (with discovery)</span> or <span class="ui">Dynamic discovery</span>. The <span class="ui">Dynamic</span> and <span class="ui">Manual</span> types need details Active doesn't hand out. If it still fails, contact Active support with the time you tried.</p></div>
-          </details>
-          <details>
-            <summary>"A custom connector with display name 'Active' already exists"</summary>
-            <div class="answer"><p>Someone already added Active in this environment, and Copilot Studio keeps one per name. Go back to <span class="ui">Add a tool</span>, filter by <span class="ui">Model Context Protocol</span> and pick <span class="ui">Active</span> from the list.</p></div>
-          </details>
-          <details>
-            <summary>Nothing opens when I create the connection</summary>
-            <div class="answer"><p>The Active sign-in opens in a pop-up window. If your browser blocks it, Copilot Studio shows <span class="ui">Deleting connection</span> and stops. Allow pop-ups for copilotstudio.microsoft.com and select <span class="ui">Create</span> again.</p></div>
-          </details>
-          <details>
-            <summary>The sign-in window shows an error</summary>
-            <div class="answer"><p>Close the window and select <span class="ui">Create a new connection</span> again. If the error repeats, note the message and contact Active support. Signing in to Active in another browser tab first can help if your session has expired.</p></div>
-          </details>
-          <details>
-            <summary>Some tools are missing</summary>
-            <div class="answer"><p>Your firm's Active licence, your own access and your firm's AI Settings decide which tools you get. Tools that change records need write access. Ask your Active administrator what your firm has turned on.</p></div>
-          </details>
-          <details>
-            <summary>The connection is blocked by a data policy</summary>
-            <div class="answer"><p>Your environment's data policy doesn't allow the connector. Ask your Power Platform admin to allow it, or build the agent in an environment where it's allowed.</p></div>
-          </details>
-        </div>
-      </section>
-
-    </div>
-  </div>
-  </div>
-
-
 
 
   <div data-guide="claude" hidden>
@@ -1327,6 +1040,294 @@ codex plugin add active-platform@active</pre>
   </div>
 
 
+
+
+  <div data-guide="copilot-studio" hidden>
+  <section class="band guide-hero" aria-labelledby="cs-title">
+    <div class="inner">
+      <a class="back" href="#agents"><span aria-hidden="true">&larr;</span> All Agents</a>
+      <div class="eyebrow">Microsoft</div>
+      <nav class="guide-tabs" aria-label="Microsoft guides">
+        <a href="#copilot-studio" aria-current="page">Copilot Studio</a>
+        <span class="soon">Microsoft 365 Copilot <span class="pill">Coming Soon</span></span>
+      </nav>
+      <h1 id="cs-title">Copilot Studio <em>+ Active</em></h1>
+      <p>Build an agent for your team in Microsoft Copilot Studio and give it the Active tools. Copilot Studio registers itself with Active, so you don&#39;t need a client ID or secret. Each person signs in with their own Active login.</p>
+      <div class="guide-tags">
+        <span class="pill">Low-Code</span>
+        <span class="pill">Cloud</span>
+        <span class="pill">Shared With Your Team</span>
+        <span class="pill">About 10 Minutes</span>
+      </div>
+      <div class="guide-links">
+        <a href="https://copilotstudio.microsoft.com/">Open Copilot Studio</a>
+        <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent">Microsoft Learn: Connect an MCP Server</a>
+        <a href="https://active-help.businessfitness.com/en/">Active Support Centre</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <nav class="toc" aria-label="On this page">
+      <div class="toc-title">On This Page</div>
+      <div class="toc-groups">
+        <a href="#cs-before">Before You Start</a>
+        <a href="#cs-quick">Quick Start</a>
+        <a href="#cs-instructions">Agent Instructions</a>
+        <a href="#cs-prompts">Example Prompts</a>
+        <a href="#cs-tips">Tips</a>
+        <a href="#cs-faq">FAQ</a>
+        <a href="#cs-trouble">Troubleshooting</a>
+      </div>
+      <div class="toc-server">
+        <span class="eyebrow">Server URL</span>
+        <code>https://mcp.businessfitness.com/</code>
+      </div>
+    </nav>
+
+    <div class="wrap">
+
+      <section id="cs-before" aria-labelledby="cs-before-title">
+        <h2 id="cs-before-title">Before You Start</h2>
+        <ul class="checklist">
+          <li><strong>Copilot Studio</strong><span>Access to Copilot Studio, with permission to create agents in a Power Platform environment. New agents use Copilot Credits.</span></li>
+          <li><strong>An Active login</strong><span>Your firm uses Active and has AI access turned on. Your licence decides which tools appear.</span></li>
+          <li><strong>Data policy</strong><span>Your Power Platform admin allows MCP connectors in the environment you build in.</span></li>
+        </ul>
+      </section>
+
+      <section id="cs-quick" aria-labelledby="cs-quick-title">
+        <h2 id="cs-quick-title">Quick Start</h2>
+        <p>Copilot Studio has two kinds of agent, and they add Active in slightly different places. <span class="ui">New agent</span> creates the newer kind. <span class="ui">Agent (Standard)</span> is under the arrow next to it. Pick yours:</p>
+        <div class="seg" role="group" aria-label="Agent type">
+          <button type="button" id="kind-new" data-kind="new" aria-pressed="true">New Agent</button>
+          <button type="button" id="kind-standard" data-kind="standard" aria-pressed="false">Standard Agent</button>
+        </div>
+        <p>You'll paste these three values when you add Active. The agent reads the description to decide when to call Active, so paste it as written.</p>
+        <div class="fields">
+          <div class="field"><span>Server name</span><div class="value"><code id="f-name">Active</code><button type="button" class="copy" data-copy="f-name">Copy</button></div></div>
+          <div class="field"><span>Server description</span><div class="value"><div id="f-desc">Active is the practice platform for accounting firms. Use these tools to find and update clients, client groups, offices and people; search, upload and version client documents; and work with Active Workpapers binders, trial balances, worksheets and client queries.</div><button type="button" class="copy" data-copy="f-desc">Copy</button></div></div>
+          <div class="field"><span>Server URL</span><div class="value"><code id="f-url">https://mcp.businessfitness.com/</code><button type="button" class="copy" data-copy="f-url">Copy</button></div></div>
+        </div>
+
+        <ol class="steps" data-kind-list="new">
+          <li>
+            <div class="step-body">
+              <h3>Create the agent</h3>
+              <p>In <a href="https://copilotstudio.microsoft.com/">Copilot Studio</a>, go to <span class="ui">Agents</span> and select <span class="ui">New agent</span>. Type a name over <span class="ui">Untitled Agent</span> at the top of the page.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-body">
+              <h3>Add the Active server</h3>
+              <ol>
+                <li>On the right of the <span class="ui">Build</span> page, select <span class="ui">+</span> next to <span class="ui">Tools</span>.</li>
+                <li>In <span class="ui">Add a tool</span>, select <span class="ui">+ Add</span>, then <span class="ui">Model Context Protocol (MCP)</span>.</li>
+                <li>Paste the server name, description and URL from above.</li>
+                <li>For <span class="ui">Authentication</span>, select <span class="ui">OAuth 2.0</span>. Leave <span class="ui">Configuration type</span> on <span class="ui">Dynamic (with discovery)</span>.</li>
+                <li>Select <span class="ui">Add</span>. Copilot Studio registers itself with Active, which takes up to 30 seconds.</li>
+              </ol>
+            </div>
+          </li>
+          <li>
+            <div class="step-body">
+              <h3>Connect your Active account</h3>
+              <ol>
+                <li>In <span class="ui">Select a connection</span>, open the <span class="ui">Not connected</span> list and select <span class="ui">Create new connection</span>, then <span class="ui">Create</span>.</li>
+                <li>A pop-up window opens at <code>identity.businessfitness.com.au</code>. Select <span class="ui">Sign in with Microsoft</span>, or enter your email and select <span class="ui">Next</span>.</li>
+                <li>If your login belongs to more than one firm, choose the firm.</li>
+                <li>Active asks whether <span class="ui">Credential Manager</span> can access your Active account. Select <span class="ui">Allow access</span>.</li>
+                <li>Back in Copilot Studio, the connection shows <span class="ui">Active</span>. Select <span class="ui">Add</span>.</li>
+              </ol>
+              <p class="note">The sign-in opens in a pop-up. If nothing opens and Copilot Studio shows <span class="ui">Deleting connection</span>, allow pop-ups for copilotstudio.microsoft.com and select <span class="ui">Create</span> again.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-body">
+              <h3>Add instructions, save and test</h3>
+              <ol>
+                <li>Paste the <a href="#cs-instructions">agent instructions</a> into <span class="ui">Instructions</span> on the <span class="ui">Build</span> page.</li>
+                <li>Select <span class="ui">Save</span> in the top bar. The first save takes about 30 seconds.</li>
+                <li>Open the <span class="ui">Preview</span> tab and ask:</li>
+              </ol>
+              <div class="prompt"><div><b>Who am I?</b><span id="cs-first">Who am I, and which offices and teams do I belong to?</span></div><button type="button" class="copy" data-copy="cs-first">Copy</button></div>
+              <p>The answer shows <span class="ui">Used tool: active-core-me-get</span>, then your name, role, offices and teams from Active.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-body">
+              <h3>Publish to your team</h3>
+              <p>Select <span class="ui">+</span> next to <span class="ui">Channels</span> on the <span class="ui">Build</span> page to add Teams and Microsoft 365 Copilot, then select <span class="ui">Publish</span>. Each person signs in to Active the first time the agent needs it, and sees only their own Active access, as long as the Active tool uses <a href="#cs-tips">end-user credentials</a>.</p>
+            </div>
+          </li>
+        </ol>
+
+        <ol class="steps" data-kind-list="standard" hidden>
+          <li>
+            <div class="step-body">
+              <h3>Create the agent</h3>
+              <p>In <a href="https://copilotstudio.microsoft.com/">Copilot Studio</a>, go to <span class="ui">Agents</span>, select the arrow next to <span class="ui">New agent</span>, then <span class="ui">Agent (Standard)</span>. Name it and select <span class="ui">Create</span>. Wait until the agent finishes setting up.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-body">
+              <h3>Add the Active server</h3>
+              <ol>
+                <li>On the <span class="ui">Overview</span> page, under <span class="ui">Tools</span>, select <span class="ui">Add tool</span>.</li>
+                <li>Under <span class="ui">Create new</span>, select <span class="ui">Model Context Protocol</span>.</li>
+                <li>Paste the server name, description and URL from above.</li>
+                <li>For <span class="ui">Authentication</span>, select <span class="ui">OAuth 2.0</span>. Leave <span class="ui">Type</span> on <span class="ui">Dynamic discovery</span>.</li>
+                <li>Select <span class="ui">Create</span>. Copilot Studio registers itself with Active, which takes up to 30 seconds.</li>
+              </ol>
+            </div>
+          </li>
+          <li>
+            <div class="step-body">
+              <h3>Connect your Active account</h3>
+              <ol>
+                <li>Under <span class="ui">Connection</span>, select <span class="ui">Create new connection</span>. If you already connected Active for another agent, that connection is picked for you and you can skip to the last step.</li>
+                <li>In the pop-up window, sign in to Active and choose your firm if asked.</li>
+                <li>When Active asks whether <span class="ui">Credential Manager</span> can access your Active account, select <span class="ui">Allow access</span>.</li>
+                <li>Select <span class="ui">Add and configure</span>.</li>
+              </ol>
+              <p>The Active tool page opens with every Active tool your login can use, each with its own switch.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-body">
+              <h3>Add instructions and test</h3>
+              <ol>
+                <li>On the <span class="ui">Overview</span> page, select <span class="ui">Edit</span> next to <span class="ui">Instructions</span> and paste the <a href="#cs-instructions">agent instructions</a>.</li>
+                <li>In <span class="ui">Test your agent</span>, ask <em>Who am I, and which offices and teams do I belong to?</em></li>
+              </ol>
+              <p>The activity map shows the agent calling Active, then your name, role, offices and teams.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-body">
+              <h3>Publish to your team</h3>
+              <p>Add Teams and Microsoft 365 Copilot on the <span class="ui">Channels</span> page, then select <span class="ui">Publish</span>. Each person signs in to Active the first time the agent needs it, as long as the Active tool uses <a href="#cs-tips">end-user credentials</a>.</p>
+            </div>
+          </li>
+        </ol>
+
+        <p class="note"><strong>Active already added in your environment?</strong> Copilot Studio saves the server for the whole environment, so adding it again fails with <em>A custom connector with display name 'Active' already exists in the environment</em>. Instead, in <span class="ui">Add a tool</span>, filter by <span class="ui">Model Context Protocol</span> and pick <span class="ui">Active</span>.</p>
+        <p class="note"><strong>Why does it say Credential Manager?</strong> That is the name Copilot Studio registers under when it connects to Active. The access screen also says access goes to <code>global.consent.azure-apim.net</code>, which is Microsoft's sign-in service for Power Platform connectors. Both are expected. Leave the access boxes ticked: the agent's tools need them, and your Active licence still limits what it can do.</p>
+      </section>
+
+      <section id="cs-instructions" aria-labelledby="cs-instructions-title">
+        <h2 id="cs-instructions-title">Agent Instructions</h2>
+        <p>Paste these into the <span class="ui">Instructions</span> box on your agent's <span class="ui">Overview</span> page, then add your firm's own rules.</p>
+        <div class="codeblock">
+          <header><span>Instructions</span><button type="button" class="copy" data-copy="instructions">Copy</button></header>
+          <pre id="instructions">You help staff at our accounting firm work in Active.
+
+- Use the Active tools for any question about our clients, client groups, offices, people, documents or Workpapers binders.
+- If a name matches more than one client, list the matches and ask which one the user means.
+- Before you create, update, upload or delete anything in Active, show what will change and ask the user to confirm.
+- Never invent client details. If a tool returns nothing, say so.</pre>
+        </div>
+      </section>
+
+      <section id="cs-prompts" aria-labelledby="cs-prompts-title">
+        <h2 id="cs-prompts-title">Example Prompts</h2>
+        <p>Use these in the test pane, or add them as conversation starters on the agent's <span class="ui">Overview</span> page.</p>
+        <div class="prompts" data-prompts></div>
+      </section>
+
+      <section id="cs-tips" aria-labelledby="cs-tips-title">
+        <h2 id="cs-tips-title">Tips</h2>
+        <ul class="tips">
+          <li>Leave the Active tool's <span class="ui">Authentication</span> setting on <span class="ui">End user credentials</span>, the default. With <span class="ui">Maker-provided credentials</span>, everyone who uses the agent acts in Active as you, and can see and change anything you can.</li>
+          <li>Keep the server description specific. Copilot Studio uses it to decide whether a question is for Active.</li>
+          <li>Turn off web search so answers about clients come only from Active: remove <span class="ui">Search all websites</span> under <span class="ui">Knowledge</span> on a new agent, or turn off <span class="ui">Web Search</span> on a Standard agent's <span class="ui">Overview</span>.</li>
+          <li>On a Standard agent, open the Active tool to switch single tools on or off. For a read-only agent, turn off the tools that create, update, upload or delete.</li>
+          <li>The agent only gets the tools your Active licence allows. People with different licences can see different tools in the same agent.</li>
+          <li>Test with a login that has the same access as the people who will use the agent, not only an administrator.</li>
+          <li>Name clients in full. "Acme Pty Ltd" finds one client faster than "Acme".</li>
+        </ul>
+      </section>
+
+      <section id="cs-faq" aria-labelledby="cs-faq-title">
+        <h2 id="cs-faq-title">FAQ</h2>
+        <div class="qa">
+          <details>
+            <summary>Do I need a client ID or secret from Active?</summary>
+            <div class="answer"><p>No. With <span class="ui">Dynamic (with discovery)</span>, called <span class="ui">Dynamic discovery</span> on a Standard agent, Copilot Studio reads Active's sign-in details from the server and registers itself. Active only accepts these registrations from Copilot Studio's own sign-in callback.</p></div>
+          </details>
+          <details>
+            <summary>What can the agent see?</summary>
+            <div class="answer"><p>Only what the signed-in person can see in Active. Every call is checked against that person's access and your firm's Active licence. Someone who can't open a client in Active can't reach it through the agent either. This holds while the Active tool uses end-user credentials, the default. If the maker switches it to their own credentials, everyone acts as the maker.</p></div>
+          </details>
+          <details>
+            <summary>Can the agent change records in Active?</summary>
+            <div class="answer"><p>Yes, if your licence includes the tools that create and update records. Those tools act on live data. Use the agent instructions above so the agent asks before it changes anything, or turn the tools off for a read-only agent.</p></div>
+          </details>
+          <details>
+            <summary>Which firm does the agent connect to?</summary>
+            <div class="answer"><p>The firm you choose when you sign in. Each person who uses the agent signs in and chooses for themselves. To change firm, delete the connection and sign in again.</p></div>
+          </details>
+          <details>
+            <summary>Do our data policies apply?</summary>
+            <div class="answer"><p>Yes. Copilot Studio reaches MCP servers through Power Platform connectors, so your environment's data policies govern the Active connection. Ask your Power Platform admin to place it in the right data policy group.</p></div>
+          </details>
+          <details>
+            <summary>How do I disconnect?</summary>
+            <div class="answer">
+              <ul>
+                <li>Remove the Active tool from the agent, or delete the connection in Power Platform.</li>
+                <li>To revoke access from Active's side, open <a href="https://identity.businessfitness.com.au/Manage/ConnectedApps">Connected Apps</a> in your Active account and remove <span class="ui">Credential Manager</span>, the name Copilot Studio uses.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="cs-trouble" aria-labelledby="cs-trouble-title">
+        <h2 id="cs-trouble-title">Troubleshooting</h2>
+        <div class="qa">
+          <details>
+            <summary>No tools appear after I add Active</summary>
+            <div class="answer">
+              <ul>
+                <li>Check the server URL is exactly <code>https://mcp.businessfitness.com/</code>, starting with https.</li>
+                <li>Make sure you selected <span class="ui">Add</span> (or <span class="ui">Add and configure</span>) after the connection showed <span class="ui">Active</span>.</li>
+                <li>On a Standard agent, open the Active tool and select <span class="ui">Refresh connector</span>.</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>Copilot Studio can't create the tool</summary>
+            <div class="answer"><p>Check that <span class="ui">Authentication</span> is <span class="ui">OAuth 2.0</span> and the type is <span class="ui">Dynamic (with discovery)</span> or <span class="ui">Dynamic discovery</span>. The <span class="ui">Dynamic</span> and <span class="ui">Manual</span> types need details Active doesn't hand out. If it still fails, contact Active support with the time you tried.</p></div>
+          </details>
+          <details>
+            <summary>"A custom connector with display name 'Active' already exists"</summary>
+            <div class="answer"><p>Someone already added Active in this environment, and Copilot Studio keeps one per name. Go back to <span class="ui">Add a tool</span>, filter by <span class="ui">Model Context Protocol</span> and pick <span class="ui">Active</span> from the list.</p></div>
+          </details>
+          <details>
+            <summary>Nothing opens when I create the connection</summary>
+            <div class="answer"><p>The Active sign-in opens in a pop-up window. If your browser blocks it, Copilot Studio shows <span class="ui">Deleting connection</span> and stops. Allow pop-ups for copilotstudio.microsoft.com and select <span class="ui">Create</span> again.</p></div>
+          </details>
+          <details>
+            <summary>The sign-in window shows an error</summary>
+            <div class="answer"><p>Close the window and select <span class="ui">Create a new connection</span> again. If the error repeats, note the message and contact Active support. Signing in to Active in another browser tab first can help if your session has expired.</p></div>
+          </details>
+          <details>
+            <summary>Some tools are missing</summary>
+            <div class="answer"><p>Your firm's Active licence, your own access and your firm's AI Settings decide which tools you get. Tools that change records need write access. Ask your Active administrator what your firm has turned on.</p></div>
+          </details>
+          <details>
+            <summary>The connection is blocked by a data policy</summary>
+            <div class="answer"><p>Your environment's data policy doesn't allow the connector. Ask your Power Platform admin to allow it, or build the agent in an environment where it's allowed.</p></div>
+          </details>
+        </div>
+      </section>
+
+    </div>
+  </div>
+  </div>
+
+
   <section class="section others" aria-labelledby="others-title">
     <div class="inner">
       <div class="section-head">
@@ -1338,17 +1339,6 @@ codex plugin add active-platform@active</pre>
       </div>
       <div class="grid vendors">
 
-        <div class="agent vendor" data-vendor="microsoft">
-          <h3>Microsoft</h3>
-          <ul class="subguides">
-            <li>
-              <a href="#copilot-studio"><b>Copilot Studio</b><span>Build an agent for your team in Microsoft’s low-code studio, then publish it to Teams and Microsoft 365 Copilot.</span><span class="sub-meta"><span class="pill good">Available</span><span class="go">View Guide &rarr;</span></span></a>
-            </li>
-            <li>
-              <div class="sub-soon"><b>Microsoft 365 Copilot</b><span>The Active plugin for Copilot Cowork and Chat, added once by your Microsoft 365 admin.</span><span class="sub-meta"><span class="pill soon">Coming Soon</span></span></div>
-            </li>
-          </ul>
-        </div>
         <div class="agent vendor" data-vendor="anthropic">
           <h3>Anthropic</h3>
           <ul class="subguides">
@@ -1364,7 +1354,18 @@ codex plugin add active-platform@active</pre>
               <a href="#codex"><b>Codex</b><span>The Active plugin in the Codex app or CLI, from the same marketplace as Claude.</span><span class="sub-meta"><span class="pill good">Available</span><span class="go">View Guide &rarr;</span></span></a>
             </li>
             <li>
-              <a href="#chatgpt"><b>ChatGPT</b><span>Active as a plugin in ChatGPT on the web, added for your Business or Enterprise workspace.</span><span class="sub-meta"><span class="pill beta">Beta</span><span class="go">View Guide &rarr;</span></span></a>
+              <a href="#chatgpt"><b>ChatGPT</b><span>Active as a plugin in ChatGPT on the web, added for your Business, Enterprise or Edu workspace.</span><span class="sub-meta"><span class="pill beta">Beta</span><span class="go">View Guide &rarr;</span></span></a>
+            </li>
+          </ul>
+        </div>
+        <div class="agent vendor" data-vendor="microsoft">
+          <h3>Microsoft</h3>
+          <ul class="subguides">
+            <li>
+              <a href="#copilot-studio"><b>Copilot Studio</b><span>Build an agent for your team in Microsoft’s low-code studio, then publish it to Teams and Microsoft 365 Copilot.</span><span class="sub-meta"><span class="pill good">Available</span><span class="go">View Guide &rarr;</span></span></a>
+            </li>
+            <li>
+              <div class="sub-soon"><b>Microsoft 365 Copilot</b><span>The Active plugin for Copilot Cowork and Chat, added once by your Microsoft 365 admin.</span><span class="sub-meta"><span class="pill soon">Coming Soon</span></span></div>
             </li>
           </ul>
         </div>
@@ -1393,7 +1394,7 @@ codex plugin add active-platform@active</pre>
   // The full setup prompt ships beside this page.
   var PROMPT_FILE = 'prompt.md';
 
-  var VENDORS = [{"id":"microsoft","name":"Microsoft","guides":[{"id":"copilot-studio","prefix":"cs","name":"Copilot Studio","desc":"Build an agent for your team in Microsoft’s low-code studio, then publish it to Teams and Microsoft 365 Copilot.","vendor":"Microsoft","vendorId":"microsoft"},{"id":"m365-copilot","name":"Microsoft 365 Copilot","desc":"The Active plugin for Copilot Cowork and Chat, added once by your Microsoft 365 admin.","vendor":"Microsoft","vendorId":"microsoft"}]},{"id":"anthropic","name":"Anthropic","guides":[{"id":"claude","prefix":"cl","name":"Claude","desc":"The Active plugin in the Claude app for your organisation, or in Claude Code: the Active tools plus the Workpapers skills.","vendor":"Anthropic","vendorId":"anthropic"}]},{"id":"openai","name":"OpenAI","guides":[{"id":"codex","prefix":"cx","name":"Codex","desc":"The Active plugin in the Codex app or CLI, from the same marketplace as Claude.","vendor":"OpenAI","vendorId":"openai"},{"id":"chatgpt","prefix":"cg","name":"ChatGPT","beta":true,"desc":"Active as a plugin in ChatGPT on the web, added for your Business or Enterprise workspace.","vendor":"OpenAI","vendorId":"openai"}]}];
+  var VENDORS = [{"id":"anthropic","name":"Anthropic","guides":[{"id":"claude","prefix":"cl","name":"Claude","desc":"The Active plugin in the Claude app for your organisation, or in Claude Code: the Active tools plus the Workpapers skills.","vendor":"Anthropic","vendorId":"anthropic"}]},{"id":"openai","name":"OpenAI","guides":[{"id":"codex","prefix":"cx","name":"Codex","desc":"The Active plugin in the Codex app or CLI, from the same marketplace as Claude.","vendor":"OpenAI","vendorId":"openai"},{"id":"chatgpt","prefix":"cg","name":"ChatGPT","beta":true,"desc":"Active as a plugin in ChatGPT on the web, added for your Business, Enterprise or Edu workspace.","vendor":"OpenAI","vendorId":"openai"}]},{"id":"microsoft","name":"Microsoft","guides":[{"id":"copilot-studio","prefix":"cs","name":"Copilot Studio","desc":"Build an agent for your team in Microsoft’s low-code studio, then publish it to Teams and Microsoft 365 Copilot.","vendor":"Microsoft","vendorId":"microsoft"},{"id":"m365-copilot","name":"Microsoft 365 Copilot","desc":"The Active plugin for Copilot Cowork and Chat, added once by your Microsoft 365 admin.","vendor":"Microsoft","vendorId":"microsoft"}]}];
 
   var PROMPTS = [["Find a client","Find the client called Acme Pty Ltd and show its partner, manager, and office."],["Who’s the partner?","Who is the partner and manager on the Henderson Family Trust?"],["List a group’s entities","Show every client entity in the Henderson Group."],["Clients in an office","List the active companies in our Sydney office, sorted by name."],["Find a client’s documents","Show the documents filed against Acme Pty Ltd, most recent first."],["Get a preview link","Give me a preview link for Acme Pty Ltd’s latest tax return."],["Compile queries","Compile the outstanding client queries on this binder into a letter."],["Create a client","Create a new individual client for John Citizen in the Sydney office, with Jane Smith as partner and me as manager."]];
 

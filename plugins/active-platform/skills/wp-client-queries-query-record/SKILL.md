@@ -1,7 +1,6 @@
 ---
 name: wp-client-queries-query-record
 description: Building block for the client-queries recipes; turn unsatisfied information needs into ClientQuery domain objects recorded on the binder, deduping against open queries.
-kind: skill
 user-invocable: false
 ---
 

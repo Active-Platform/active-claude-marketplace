@@ -1,7 +1,6 @@
 ---
 name: wp-ref-conventions
 description: Reference — shared conventions for the wp-* Workpapers skill suite (confirmation policy, confirm-by-opening, post-filing recap, group-level attribution, token budgets, artifact handoff, domain enums, server surface). Loaded by wp-* skills via the Skill tool; not a standalone task.
-kind: skill
 user-invocable: false
 ---
 

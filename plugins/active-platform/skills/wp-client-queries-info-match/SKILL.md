@@ -1,7 +1,6 @@
 ---
 name: wp-client-queries-info-match
 description: Building block for the client-queries recipes; decide per need whether the discovered candidates actually satisfy it (found/partial/not-found) and route the satisfied subset to filing, the unmet subset to query-record.
-kind: skill
 user-invocable: false
 ---
 
