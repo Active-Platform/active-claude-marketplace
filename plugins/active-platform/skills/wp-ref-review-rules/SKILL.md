@@ -1,7 +1,6 @@
 ---
 name: wp-ref-review-rules
 description: Reference — the shipped default trial-balance review policy (evidence provenance classes and the ask/don't-ask rules) behind ~/.claude/active-workpapers/review-rules.md. Loaded by wp-client-queries-info-needs and wp-setup via the Skill tool; not a standalone task.
-kind: skill
 user-invocable: false
 ---
 

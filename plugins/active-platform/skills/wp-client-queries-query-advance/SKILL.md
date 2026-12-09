@@ -1,7 +1,6 @@
 ---
 name: wp-client-queries-query-advance
 description: Building block for the client-queries recipes; the query-lifecycle epilogue — for filed candidates that answer an open query, post the client's answer on the query and advance its status. Invoke directly only with pre-matched candidates already filed.
-kind: skill
 user-invocable: false
 ---
 

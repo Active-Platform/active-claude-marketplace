@@ -1,7 +1,6 @@
 ---
 name: wp-ref-query-preferences
 description: Reference — the queryCorrespondence preferences schema (channel, emailDraft, grouping, itemStyle, showProvenance, signatory), resolution precedence and shipped default behind ~/.claude/active-workpapers/preferences.json. Loaded by wp-client-queries-query-compile, wp-client-queries-compile and wp-setup via the Skill tool; not a standalone task.
-kind: skill
 user-invocable: false
 ---
 

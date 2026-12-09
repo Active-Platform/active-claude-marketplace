@@ -1,7 +1,6 @@
 ---
 name: wp-client-queries-initial-request
 description: Use when the user wants the first, from-scratch client information request for a binder — "work out what we need from Behemoth and draft the request", "prepare the initial information request", "what do we need to ask the client for, and ask them". Resolves the binder, finds gaps, searches held & other systems for what satisfies them, files what's found, records queries for the rest, drafts the client document.
-kind: recipe
 ---
 
 # wp-client-queries-initial-request — Initial Information Request

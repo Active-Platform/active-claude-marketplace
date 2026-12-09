@@ -1,7 +1,6 @@
 ---
 name: wp-ref-contracts
 description: Reference — JSON handoff shapes for the wp-* Workpapers skill suite (BinderContext, InformationNeed, FilingCandidate, MatchResult, FiledArtifact, RecordedQuery). Loaded by wp-* skills via the Skill tool; not a standalone task.
-kind: skill
 user-invocable: false
 ---
 

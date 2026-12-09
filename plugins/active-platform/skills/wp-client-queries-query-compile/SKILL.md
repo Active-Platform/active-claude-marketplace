@@ -1,7 +1,6 @@
 ---
 name: wp-client-queries-query-compile
 description: Building block for the client-queries recipes; from ALL the binder's outstanding queries (new + previously sent) render correspondence (email/letter) or a read-only table, in fresh/follow-up/mixed wording, and — on confirmed send — update statuses. Assumes statuses were reconciled upstream by wp-client-queries-query-status-review; it does not itself normalise statuses.
-kind: skill
 user-invocable: false
 ---
 

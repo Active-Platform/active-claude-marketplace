@@ -1,7 +1,6 @@
 ---
 name: wp-client-queries-info-needs
 description: Building block for the client-queries recipes; identify what evidence a binder needs right now, flagging missing vs held vs already-requested. Invoke directly only for a standalone gap analysis.
-kind: skill
 user-invocable: false
 ---
 

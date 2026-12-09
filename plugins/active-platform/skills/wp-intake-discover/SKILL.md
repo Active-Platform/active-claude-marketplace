@@ -1,7 +1,6 @@
 ---
 name: wp-intake-discover
 description: Building block (shared intake capability) — search connected sources for items and propose where each belongs, scoped by an optional anchor (held / needs / queries / thread), emitting FilingCandidate[] for wp-intake-file. Widens correspondence search to the whole client group by default (where clients are managed at group level and data isn't cleanly filed per entity), attributing each hit back to the right entity. Invoke directly only for a scoped read-only spot check; recipes chain it into filing.
-kind: skill
 user-invocable: false
 ---
 

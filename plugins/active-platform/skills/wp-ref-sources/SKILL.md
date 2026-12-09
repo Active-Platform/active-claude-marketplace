@@ -1,7 +1,6 @@
 ---
 name: wp-ref-sources
 description: Reference — the wp-* capability manifest (sources.json) schema, field semantics, resolution precedence and shipped conservative default. Loaded by wp-* skills via the Skill tool; not a standalone task.
-kind: skill
 user-invocable: false
 ---
 

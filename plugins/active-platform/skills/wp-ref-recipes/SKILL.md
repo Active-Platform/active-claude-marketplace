@@ -1,7 +1,6 @@
 ---
 name: wp-ref-recipes
 description: Reference — the wp-* Workpapers recipe index (recipe → skill sequence per area) plus the job-type, job-type-family and financial-year scope rules for wp-binder-resolve. Loaded by wp-* skills via the Skill tool; not a standalone task.
-kind: skill
 user-invocable: false
 ---
 

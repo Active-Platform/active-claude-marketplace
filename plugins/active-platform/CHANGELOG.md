@@ -2,6 +2,13 @@
 
 Releases of this plugin, newest first.
 
+## 1.0.1-preview.9
+
+- The plugin's icon is redrawn on a solid tile, so it shows clearly in Claude's plugin directory and
+  in both light and dark mode.
+- Housekeeping so the plugin meets the plugin directory's rules. Every skill and the discovery agent
+  work exactly as before.
+
 ## 1.0.1-preview.8
 
 First release. The plugin is in preview — expect it to change between releases, and please tell us

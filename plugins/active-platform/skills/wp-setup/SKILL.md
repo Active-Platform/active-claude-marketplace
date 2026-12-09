@@ -1,7 +1,6 @@
 ---
 name: wp-setup
 description: Shared foundation — generate or refresh the per-user Workpapers capability manifest (sources.json) by probing connected servers, M365, and licences, and seed the firm's editable config — correspondence preferences (preferences.json) and the trial-balance review policy (review-rules.md). Run on first use, with --refresh when connectors change, --preferences to re-set the correspondence style, or --rules to reinstall the default review policy.
-kind: skill
 ---
 
 # wp-setup — capability manifest + correspondence preferences
@@ -79,7 +78,7 @@ agent and does not track plugin updates.
      and `subagent.prefix` as the literal prefix you observed, then **offer the override** below.
    The override, written only if the user accepts: copy the plugin's own
    `${CLAUDE_PLUGIN_ROOT}/agents/wp-discover.md` to `~/.claude/agents/wp-discover.md` unchanged
-   except its `tools:` line, and there replace every `mcp__plugin_active-platform_active-mcp__`
+   except the entries under `tools:`, and in them replace every `mcp__plugin_active-platform_active-mcp__`
    with the prefix you observed. A user-level agent outranks the plugin's copy of the same name, so
    yours is what runs. Rewriting the prefix in place keeps the worker's read-only grants exactly
    as shipped — do not substitute a whole-server wildcard, which would hand it that server's writes

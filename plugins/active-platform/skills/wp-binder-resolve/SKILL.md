@@ -1,7 +1,6 @@
 ---
 name: wp-binder-resolve
 description: Shared foundation — resolve a fuzzy client/binder reference ("Behemoth", "the Jackson year-end") into a concrete BinderContext. Run first whenever a Workpapers skill lacks one.
-kind: skill
 user-invocable: false
 ---
 
