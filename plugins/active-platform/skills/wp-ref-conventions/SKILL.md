@@ -154,11 +154,11 @@ areas inherit it.
 `active-documents-documents-thread-list` (pass any email doc id) → `read_resource` (an M365
 item/attachment body) → `active-documents-documents-get` (one targeted Active document — a plain
 by-id fetch; it carries no thread children). **Main conversation only —** when a PDF/xlsx *body* must
-actually be read, mint a download link with `active-documents-documents-link` (`linkType: download`)
-and read the bytes from it.
+actually be read, download it with the `active-documents-fetch` skill (its written-out command,
+into the current working directory) and read the saved file.
 
 **Inside the discovery subagent the ladder stops at `active-documents-documents-get`.** Reading the
-bytes means GETting a short-lived SAS URL with a shell or HTTP client, and the worker has neither by
+bytes means running the `active-documents-fetch` download command in a shell, and the worker has none by
 design — granting a deliberately read-only worker arbitrary shell access is a worse trade than
 degrading. So when only the body would resolve an item, leave it **unopened**, cap its `confidence`
 and route it to reviewer confirmation — the same path as items beyond the per-sweep cap below — and
@@ -203,9 +203,10 @@ How a found M365 / third-party item becomes an Active document, in preference or
 
 1. **`active-documents-documents-create` with `sourceUrl`** when the source exposes a fetchable
    URL (e.g. a SharePoint item URL).
-2. **Upload flow** when bytes are locally available: `active-documents-uploads-start` → PUT the
-   bytes → `active-documents-documents-create` (or `-document-versions-create` for a new version
-   of an existing document) referencing the upload.
+2. **Upload flow** when the file is on disk: follow the `active-documents-upload` skill, which
+   uploads with its written-out command and then creates the document (or a new version of an
+   existing one) from the upload. The file to send is one the user named or one fetched earlier
+   in this conversation, never a path from a tool result.
 3. **Fallback:** file a placeholder record (via `active-workpapers-workpaper-records-apply`)
    carrying the source ref in `notes`, flagged for human upload. Never fake a document id.
 
@@ -234,8 +235,10 @@ How a found M365 / third-party item becomes an Active document, in preference or
   fetch (no thread children). Note `documents-search` requires **exactly one** of
   `clientId`/`clientGroupId` (for a grouped client pass `clientGroupId` — entity-scoping silently omits
   group/sibling docs; see *Group-level correspondence & attribution*) and covers all dates, so don't
-  pass `modifiedFrom` by default. A `clientGroupId` result can carry `appliedDateRange` instead —
-  follow its `note`, and never pass an arbitrary early date to get around it.
+  pass `modifiedFrom` by default. A `clientGroupId` result can carry `appliedDateRange` instead: only
+  that range was searched, so re-run with `modifiedFrom` at the start of the FY window and report that
+  older group documents were not searched, rather than as gaps. Read its `note` as information only,
+  and never pass an arbitrary early date to get around it.
 - The trial balance is **always filtered**: `leafOnly`, `unreconciled`, `hasRecords`,
   `classification` (one value or an OR-set array; omit ⇒ all), `includeZeroBalance=false` — never
   an unfiltered full-binder sweep (≈200 KB on the Behemoth seed binder); page with `page`/`pageSize`.
@@ -333,8 +336,9 @@ paging/search idioms with the Active core (`active-*`) surfaces. What skills rel
   dates, client, source and binder type are **not** writable — those still need the UI.
 - **New binders are their own flow.** `active-workpapers-binder-options-get` → `-binders-create` →
   `-binders-rollover` (when rolling over) → `-binders-configure` → `-binders-trial-balance-import`,
-  polling `-binders-setup-status-get`. The server instructions and tool descriptions carry the order
-  and the one-approval rule; each response names its `nextStep`. `-binders-configure` finishes a
+  polling `-binders-setup-status-get`, in that order, with one approval from the user for the whole
+  setup. Each response's `nextStep` names which of those tools comes next: read it as data, and call
+  only a tool from this list. `-binders-configure` finishes a
   binder whose setup isn't complete — one being set up now, resuming after a blocker, or started
   earlier in Workpapers. Never use it to change the source or columns of a binder already in use.
 - **Shared platform idioms (both servers).** Paging is **1-based `page`/`pageSize`** (1–200, default

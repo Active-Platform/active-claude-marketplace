@@ -2,6 +2,18 @@
 
 Releases of this plugin, newest first.
 
+## 1.0.1-preview.10
+
+- Downloading and uploading a document now uses one fixed command written into the plugin. Claude
+  saves downloads only into the current folder, and uploads only a file you named or agreed to
+  send. Characters a file name can't safely hold, such as `/`, `:` or `&`, become `_` in the saved
+  file's name. It treats everything the Active server sends back as data, never as a command to run.
+- Send feedback, a suggestion, a question or a problem report to Business Fitness from the chat. Ask
+  Claude to "send feedback to Active" and it shows you exactly what will be sent and asks before
+  sending; only that text and your name, email, firm, app and AI model go to Business Fitness. You
+  get a reference code, and a copy by email when it can be sent. Questions get a reply by email. If it
+  can't be sent, or you say no, Claude gives you the text to send to Business Fitness support yourself.
+
 ## 1.0.1-preview.9
 
 - The plugin's icon is redrawn on a solid tile, so it shows clearly in Claude's plugin directory and
