@@ -54,9 +54,9 @@ Per candidate, in two planned passes — plan everything, confirm once, then app
      (`proposedNote.sourceAccountId`/`sectionId`), plan an `active-workpapers-binders-attach` (that parent
      + `matterId`) to link it to a record — matters no longer take account/record arrays.
 3. **Ensure the document exists in Active Documents.** If `documentId` is set, nothing to do.
-   Otherwise follow the cross-server transfer convention (conventions.md): `sourceUrl` create →
-   upload-PUT flow → `DocumentPlaceholder` fallback (source ref in `notes`, flagged for human
-   upload). Use `active-documents-document-versions-create` when the candidate is a new version
+   Otherwise follow the cross-server transfer convention in `wp-ref-conventions`: `sourceUrl`
+   create → the `active-documents-upload` skill for a file on disk → `DocumentPlaceholder`
+   fallback (source ref in `notes`, flagged for human upload). Use `active-documents-document-versions-create` when the candidate is a new version
    of an existing document. (Applies to note homes too — a note attachment is still an Active
    document, linked by hyperlink.)
    **Versioning needs an Active Documents licence.** A Workpapers-only firm can search, read, create,
