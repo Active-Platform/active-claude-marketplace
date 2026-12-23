@@ -180,7 +180,7 @@ do.
 - **File & follow up** — File the client's reply and follow up on what's still outstanding.
 - **File held documents** — File the documents we already hold for Acme Pty Ltd onto the binder.
 - **Set up Workpapers** — Set up Active Workpapers: check which systems I can reach and my firm's preferences.
-- **Update a client** — Update Acme Pty Ltd's email to accounts@acme.example and move it to the Melbourne office.
+- **Update a client** — Update Acme Pty Ltd's phone number to 03 9000 0000 and move it to the Melbourne office.
 - **Find a client's documents** — Show the documents filed against Acme Pty Ltd, most recent first.
 - **Upload a document** — Upload the signed engagement letter for Acme Pty Ltd from this SharePoint link.
 - **Get a preview link** — Give me a preview link for Acme Pty Ltd's latest tax return.

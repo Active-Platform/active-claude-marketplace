@@ -2,6 +2,40 @@
 
 Releases of this plugin, newest first.
 
+## 1.0.1-preview.13
+
+- Review a binder and get proposed review points back. Ask Claude to "review the Jackson year-end"
+  or "review my FBT jobs" and it works through the job stage by stage — engagement, analytical
+  review, detailed workpapers, tax return and financial statements for a year-end job; employer
+  status, classification, car benefits, other benefits and reportable amounts for an FBT job — then
+  gives you one report of what it found. It covers one client entity, one client group, or several
+  entities in the same group, and compares entities against each other when a review spans more
+  than one.
+- Nothing reaches a binder until you say so. The report proposes each review point with the figures
+  behind it; you choose which ones to add and whether to file the report against the binders.
+
+## 1.0.1-preview.12
+
+- Claude shows the current figure and asks before replacing an account's reconciliation amount. Giving
+  Claude a new amount after it has shown you the current one counts as your yes; an amount it reads from
+  a document always needs you to confirm.
+- Claude no longer changes a reconciliation amount some other way to avoid asking. When you ask it to
+  change an amount without filing a document, it updates the record directly, as before.
+- Housekeeping so the plugin meets the plugin directory's rules: setup notes for administrators moved
+  out of the discovery agent, and an example prompt no longer shows an email address. Every skill and
+  the discovery agent work exactly as before.
+- Before uploading a file, Claude now always stops and asks first: it gives the file's full path, the
+  client and the document, and says whether it adds a new version. It starts the upload only after you
+  say yes. Downloads run the fixed command as written, with any check for an existing file done first.
+
+## 1.0.1-preview.11
+
+- Filing a statement against a trial-balance account now records its reconciliation amount in the
+  same step, so the account no longer stays unreconciled after the document is filed. Claude then
+  shows you the account balance and the variance.
+- An existing reconciliation amount is never replaced without your say-so. Claude shows you the
+  amount already on the record beside the new one, and changes it only after you agree.
+
 ## 1.0.1-preview.10
 
 - Downloading and uploading a document now uses one fixed command written into the plugin. Claude

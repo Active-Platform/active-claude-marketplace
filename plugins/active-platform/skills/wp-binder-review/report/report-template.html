@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{GROUP SHORT NAME}} Binder Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  /* Active house-style tokens. Do not change them. */
+  :root{
+    color-scheme:light;
+    --ground:#eef1f4; --surface:#ffffff; --surface-2:#f6f8fa; --surface-3:#eef1f5;
+    --ink:#1f2529; --ink-soft:#586069; --ink-faint:#89929b;
+    --line:#dce1e6; --line-soft:#e9ecf0;
+    --blue:#1b7fb0; --blue-strong:#146593; --blue-wash:#e6f3fb; --blue-line:#b9ddf0;
+    --high:#b4332a; --high-wash:#fceae7; --high-line:#eec8c2;
+    --med:#9a6a0f; --med-wash:#fdf3db; --med-line:#ecd6a0;
+    --low:#56606a; --low-wash:#eef1f5; --low-line:#ced5db;
+    --radius:12px;
+    --shadow:0 1px 2px rgba(20,30,40,.05),0 6px 20px rgba(20,30,40,.05);
+    --sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#0f1316; --surface:#171c20; --surface-2:#1d2328; --surface-3:#232a30;
+      --ink:#e6eaee; --ink-soft:#a1abb3; --ink-faint:#6f7984;
+      --line:#2b333a; --line-soft:#232a30;
+      --blue:#48b4e0; --blue-strong:#6cc5ea; --blue-wash:#122d3a; --blue-line:#1f4b61;
+      --high:#e5817a; --high-wash:#361f1d; --high-line:#5e3531;
+      --med:#e0b451; --med-wash:#322913; --med-line:#5d4c20;
+      --low:#9aa4ac; --low-wash:#242b31; --low-line:#374048;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 26px rgba(0,0,0,.35);
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#0f1316; --surface:#171c20; --surface-2:#1d2328; --surface-3:#232a30;
+    --ink:#e6eaee; --ink-soft:#a1abb3; --ink-faint:#6f7984;
+    --line:#2b333a; --line-soft:#232a30;
+    --blue:#48b4e0; --blue-strong:#6cc5ea; --blue-wash:#122d3a; --blue-line:#1f4b61;
+    --high:#e5817a; --high-wash:#361f1d; --high-line:#5e3531;
+    --med:#e0b451; --med-wash:#322913; --med-line:#5d4c20;
+    --low:#9aa4ac; --low-wash:#242b31; --low-line:#374048;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 26px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--ground); color:var(--ink); font-family:var(--sans); font-size:14px;
+    line-height:1.5; -webkit-font-smoothing:antialiased}
+  .gutter{padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+  .appbar{background:var(--surface); border-bottom:1px solid var(--line)}
+  .appbar-inner{max-width:1000px; margin:0 auto; display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    padding-block:12px; min-height:52px; font-size:.86rem}
+  .appbar .sep{color:var(--ink-faint)}
+  .appbar .here{font-weight:600}
+  .status{font-size:.72rem; font-weight:600; color:var(--blue-strong); background:var(--blue-wash);
+    border:1px solid var(--blue-line); border-radius:999px; padding:3px 10px}
+
+  .wrap{max-width:1000px; margin:0 auto; padding-block:22px 64px}
+  header.page h1{font-size:1.4rem; font-weight:600; margin:0; letter-spacing:-.01em}
+  header.page .sub{color:var(--ink-faint); font-size:.86rem; margin:3px 0 0}
+
+  .summary{background:var(--blue-wash); border:1px solid var(--blue-line); border-radius:var(--radius);
+    padding:13px 16px; font-size:.9rem; margin:16px 0}
+  .summary b{color:var(--blue-strong)}
+
+  .legend{display:flex; gap:16px; flex-wrap:wrap; font-size:.82rem; color:var(--ink-soft); margin:0 2px 12px}
+  .legend span{display:inline-flex; align-items:center; gap:6px}
+  .sq{width:11px; height:11px; border-radius:3px; display:inline-block}
+  .sq.hi{background:var(--high)} .sq.me{background:var(--med)} .sq.lo{background:var(--low)}
+
+  /* Tabs: CSS only. Input n shows section n and marks label n. Up to 12 tabs. */
+  .tabset > input{position:absolute; opacity:0; pointer-events:none}
+  .tabs{display:flex; gap:2px; overflow-x:auto; background:var(--surface); border:1px solid var(--line);
+    border-radius:var(--radius) var(--radius) 0 0; padding:4px 8px 0; position:sticky; top:0; z-index:5}
+  .tabs label{font-size:.84rem; font-weight:500; color:var(--ink-faint); border-bottom:2px solid transparent;
+    padding:9px 10px; margin-bottom:-1px; white-space:nowrap; cursor:pointer}
+  .tabs label:hover{color:var(--ink)}
+  .tabs .count{font-family:var(--mono); font-size:.7rem; color:var(--blue-strong); background:var(--blue-wash);
+    border:1px solid var(--blue-line); border-radius:999px; padding:0 6px; margin-left:6px}
+  .tabset > input:focus-visible ~ .tabs{outline:2px solid var(--blue); outline-offset:2px}
+  .tabset > section{display:none; background:var(--surface-3); border:1px solid var(--line); border-top:none;
+    border-radius:0 0 var(--radius) var(--radius); padding:16px}
+  .tabset > input:nth-of-type(1):checked ~ section:nth-of-type(1),
+  .tabset > input:nth-of-type(2):checked ~ section:nth-of-type(2),
+  .tabset > input:nth-of-type(3):checked ~ section:nth-of-type(3),
+  .tabset > input:nth-of-type(4):checked ~ section:nth-of-type(4),
+  .tabset > input:nth-of-type(5):checked ~ section:nth-of-type(5),
+  .tabset > input:nth-of-type(6):checked ~ section:nth-of-type(6),
+  .tabset > input:nth-of-type(7):checked ~ section:nth-of-type(7),
+  .tabset > input:nth-of-type(8):checked ~ section:nth-of-type(8),
+  .tabset > input:nth-of-type(9):checked ~ section:nth-of-type(9),
+  .tabset > input:nth-of-type(10):checked ~ section:nth-of-type(10),
+  .tabset > input:nth-of-type(11):checked ~ section:nth-of-type(11),
+  .tabset > input:nth-of-type(12):checked ~ section:nth-of-type(12){display:block}
+  .tabset > input:nth-of-type(1):checked ~ .tabs label:nth-of-type(1),
+  .tabset > input:nth-of-type(2):checked ~ .tabs label:nth-of-type(2),
+  .tabset > input:nth-of-type(3):checked ~ .tabs label:nth-of-type(3),
+  .tabset > input:nth-of-type(4):checked ~ .tabs label:nth-of-type(4),
+  .tabset > input:nth-of-type(5):checked ~ .tabs label:nth-of-type(5),
+  .tabset > input:nth-of-type(6):checked ~ .tabs label:nth-of-type(6),
+  .tabset > input:nth-of-type(7):checked ~ .tabs label:nth-of-type(7),
+  .tabset > input:nth-of-type(8):checked ~ .tabs label:nth-of-type(8),
+  .tabset > input:nth-of-type(9):checked ~ .tabs label:nth-of-type(9),
+  .tabset > input:nth-of-type(10):checked ~ .tabs label:nth-of-type(10),
+  .tabset > input:nth-of-type(11):checked ~ .tabs label:nth-of-type(11),
+  .tabset > input:nth-of-type(12):checked ~ .tabs label:nth-of-type(12){color:var(--ink); font-weight:600; border-bottom-color:var(--ink)}
+
+  .panel-head{font-size:.84rem; color:var(--ink-soft); margin:0 2px 4px}
+  .panel-head b{color:var(--ink); font-size:.98rem}
+  .panel-head a{color:inherit; text-decoration:none}
+  .panel-head a:hover{text-decoration:underline}
+
+  .sec-head{display:flex; align-items:baseline; gap:10px; margin:18px 2px 6px}
+  .sec-head h2{font-size:1.05rem; font-weight:600; margin:0}
+  .sec-head .mtag{font-family:var(--mono); font-size:.68rem; color:var(--ink-soft); border:1px solid var(--line);
+    border-radius:999px; padding:2px 8px}
+  .sec-note{color:var(--ink-soft); font-size:.86rem; margin:0 2px 12px}
+
+  ol.points{list-style:none; margin:0; padding:0}
+  .card{background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:15px 17px; margin-bottom:12px}
+  .card.hi{border-left-color:var(--high)} .card.me{border-left-color:var(--med)} .card.lo{border-left-color:var(--low)}
+  .c-meta{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px}
+  .num{font-family:var(--mono); font-weight:600; font-size:.95rem; color:var(--blue-strong); min-width:1.6em}
+  .stage{font-size:.7rem; font-weight:600; color:var(--ink-soft); background:var(--surface-2); border:1px solid var(--line); border-radius:999px; padding:2px 8px; flex:none}
+  .c-where{font-family:var(--mono); font-size:.72rem; color:var(--ink-faint); min-width:0}
+  .c-amt{margin-left:auto; font-family:var(--mono); font-weight:600; font-size:.9rem; color:var(--ink); font-variant-numeric:tabular-nums}
+  .c-title{font-size:1rem; font-weight:600; margin:0 0 8px; line-height:1.4}
+  .pill{font-size:.68rem; font-weight:700; letter-spacing:.03em; padding:3px 8px; border-radius:6px; border:1px solid transparent; flex:none}
+  .pill.hi{color:var(--high); background:var(--high-wash); border-color:var(--high-line)}
+  .pill.me{color:var(--med); background:var(--med-wash); border-color:var(--med-line)}
+  .pill.lo{color:var(--low); background:var(--low-wash); border-color:var(--low-line)}
+  .pill.cm{color:var(--blue-strong); background:var(--blue-wash); border-color:var(--blue-line)}
+  .pill.ro{color:var(--high); background:var(--high-wash); border-color:var(--high-line)}
+  .c-binder{font-size:.78rem; color:var(--ink-faint); margin:0 0 8px}
+  .c-body{font-size:.88rem; color:var(--ink-soft); margin:0 0 12px}
+  .c-body p{margin:0 0 8px}
+  .c-body ul{margin:0 0 8px; padding-left:20px}
+  .c-body li{margin:2px 0}
+  .c-body > :last-child{margin-bottom:0}
+  .tbl{overflow-x:auto; margin:4px 0 10px; border:1px solid var(--line-soft); border-radius:8px}
+  .tbl table{border-collapse:collapse; width:100%; font-size:.84rem}
+  .tbl th,.tbl td{padding:6px 10px; border-bottom:1px solid var(--line-soft); text-align:left; vertical-align:top}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl th{font-size:.74rem; font-weight:600; color:var(--ink); background:var(--surface-2)}
+  .tbl .n{text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums}
+  .tbl td.diff{color:var(--high); font-weight:600}
+  .fig{color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums}
+  .srcrow{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .srclab{font-family:var(--mono); font-size:.64rem; letter-spacing:.11em; text-transform:uppercase; color:var(--ink-faint)}
+  .src{font-size:.75rem; font-family:var(--mono); color:var(--blue-strong); background:var(--blue-wash); border:1px solid var(--blue-line);
+    border-radius:7px; padding:4px 9px; text-decoration:none; line-height:1.2}
+  a.src:hover{border-color:var(--blue)}
+  a.src:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+  .ask{background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:11px 14px; margin-top:12px}
+  .ask-lab{font-size:.74rem; font-weight:600; letter-spacing:.02em; color:var(--ink-soft); margin:0 0 3px}
+  .ask-text{font-size:.9rem; color:var(--ink); margin:0}
+  .ask-status{font-size:.78rem; color:var(--ink-faint); margin:8px 0 0}
+  .none{font-size:.86rem; color:var(--ink-faint); margin:0 2px}
+
+  hr.divide{border:none; border-top:2px solid var(--line); margin:24px 0 0}
+
+  .info{background:var(--surface-2); border:1px solid var(--line-soft); border-radius:var(--radius); padding:14px 17px}
+  .info ul{margin:0; padding-left:18px; font-size:.86rem; color:var(--ink-soft)}
+  .info li{margin:3px 0}
+  .info .kind{font-weight:600; color:var(--ink)}
+  .info a{color:var(--blue-strong)}
+
+  .reply{background:var(--surface); border:1px dashed var(--blue-line); border-radius:var(--radius); padding:13px 16px;
+    font-size:.88rem; margin-top:16px}
+  .reply code{font-family:var(--mono); background:var(--surface-2); border:1px solid var(--line-soft); border-radius:5px; padding:1px 6px}
+
+  footer{margin-top:28px; color:var(--ink-faint); font-size:.78rem}
+  footer b{color:var(--ink-soft)}
+  footer ul{margin:0 0 10px; padding-left:18px}
+
+  @media print{
+    .tabs{display:none}
+    .tabset > section{display:block!important; border:none; padding:0; margin-bottom:24px; break-before:page}
+  }
+</style>
+</head>
+<body>
+
+<div class="appbar">
+  <div class="appbar-inner gutter">
+    <span>{{CLIENT GROUP NAME}}</span><span class="sep">&rsaquo;</span>
+    <span class="here">Binder Review</span>
+    <span class="status">{{REVIEW FOR: Preparer review | Manager review}}</span>
+  </div>
+</div>
+
+<div class="wrap gutter">
+  <header class="page">
+    <h1>Binder Review</h1>
+    <p class="sub">{{CLIENT GROUP NAME}} &middot; {{YEAR, for example FY2026}} &middot; Generated {{DATE AND TIME, Australian local time, for example 27 November 2026, 2:24 pm AEDT}}</p>
+  </header>
+
+  <div class="summary">
+    <b>{{N}} proposed review points</b> ({{X}} new, {{Y}} comments on pre-existing review points) across {{B}} binders. {{M}} outstanding items on the binders, for information only.
+  </div>
+
+  <!-- Keep the legend only if one or more points have a severity. -->
+  <div class="legend">
+    <span><span class="sq hi"></span>High</span>
+    <span><span class="sq me"></span>Medium</span>
+    <span><span class="sq lo"></span>Low</span>
+  </div>
+
+  <!--
+    TABS. One tab for each binder, in the order of the binders, then one "Cross-entity" tab.
+    If this is not a cross-entity review, remove the Cross-entity input, label and section.
+    For tab n: one <input id="tab-n">, one <label for="tab-n">, one <section>. Keep the three lists in the same order.
+    Only the first input has "checked". Maximum 12 tabs.
+  -->
+  <div class="tabset">
+    <!-- REPEAT: input, one for each tab -->
+    <input type="radio" name="tab" id="tab-{{n}}" {{checked on the first tab only}}>
+    <!-- END REPEAT -->
+    <input type="radio" name="tab" id="tab-x">
+
+    <div class="tabs" role="tablist">
+      <!-- REPEAT: label, one for each binder tab. The count is the number of proposed review points in the tab. -->
+      <label for="tab-{{n}}">{{ENTITY SHORT NAME}}<span class="count">{{COUNT}}</span></label>
+      <!-- END REPEAT -->
+      <label for="tab-x">Cross-entity<span class="count">{{COUNT}}</span></label>
+    </div>
+
+    <!-- REPEAT: section, one for each binder tab. Ids go in data-* attributes only. -->
+    <section data-binder-id="{{BINDER ID}}">
+      <!-- Make the binder name a link only if Active returned a webUrl. -->
+      <p class="panel-head"><b><a href="{{BINDER webUrl}}">{{BINDER NAME}}</a></b><br>
+        {{JOB TYPE}} &middot; {{ENTITY TYPE}} &middot; {{ROLE-HOLDERS, for example Partner A. Smith &middot; Manager B. Jones &middot; Preparer C. Lee}}</p>
+
+      <!-- Part 1. Proposed review points for this binder. -->
+      <div class="sec-head"><h2>Proposed review points</h2><span class="mtag">Section 1</span></div>
+      <p class="sec-note">New review points and comments from this review. Nothing is added to the binder until you reply. The text in the box at the end of each point is the text that is added to the binder.</p>
+      <ol class="points">
+        <!-- REPEAT: new review point. Card class: hi | me | lo, or no class if no severity. -->
+        <li class="card {{hi|me|lo}}" data-binder-id="{{BINDER ID}}">
+          <div class="c-meta">
+            <span class="num">{{NUMBER}}</span>
+            <!-- Only if the point has a severity. -->
+            <span class="pill {{hi|me|lo}}">{{HIGH|MEDIUM|LOW}}</span>
+            <span class="stage">{{STAGE, for example Tax return}}</span>
+            <span class="c-where">{{WHERE: the workpaper codes and names from the sources, for example C15 Losses &middot; C20S Tax Rec}}</span>
+            <!-- Only if the point has an Amount. -->
+            <span class="c-amt">{{AMOUNT}}</span>
+          </div>
+          <h3 class="c-title">{{TITLE}}</h3>
+          <div class="c-body">
+            {{FINDING as HTML: one <p> for each paragraph, <ul> for a list, a table as below. Key figures in <span class="fig">.}}
+            <div class="tbl"><table>
+              <tr><th>{{COLUMN}}</th><th class="n">{{AMOUNT COLUMN}}</th></tr>
+              <tr><td>{{LABEL}}</td><td class="n">{{AMOUNT}}</td></tr>
+            </table></div>
+          </div>
+          <div class="srcrow">
+            <span class="srclab">Source</span>
+            <!-- One chip for each source. The chip text is the readable label only. Put the ids and the MCP tool in data-ids.
+                 Use <a class="src" href="{{webUrl}}"> only if Active returned a webUrl. Otherwise use <span class="src">. -->
+            <a class="src" href="{{webUrl}}" data-ids="{{IDS AND MCP TOOL}}">{{SOURCE LABEL, for example C15 Losses &middot; F17}}</a>
+            <span class="src" data-ids="{{IDS AND MCP TOOL}}">{{SOURCE LABEL, for example TB 1100 Trade Debtors}}</span>
+          </div>
+          <div class="ask">
+            <p class="ask-lab">Proposed review point</p>
+            <p class="ask-text">{{ASK}}</p>
+          </div>
+        </li>
+        <!-- END REPEAT -->
+
+        <!-- REPEAT: comment on a pre-existing review point. -->
+        <li class="card" data-binder-id="{{BINDER ID}}" data-review-point-id="{{REVIEW POINT ID}}">
+          <div class="c-meta">
+            <span class="num">{{NUMBER}}</span>
+            <span class="pill cm">COMMENT</span>
+            <!-- Only if the comment reopens the review point. -->
+            <span class="pill ro">REOPENS</span>
+            <span class="stage">{{STAGE, for example Tax return}}</span>
+            <span class="c-where">{{WHERE}}</span>
+            <!-- Only if the comment has an Amount. -->
+            <span class="c-amt">{{AMOUNT}}</span>
+          </div>
+          <h3 class="c-title">{{TITLE OF THE PRE-EXISTING REVIEW POINT}}</h3>
+          <div class="c-body">{{FINDING as HTML, as for a new review point}}</div>
+          <div class="srcrow">
+            <span class="srclab">Source</span>
+            <span class="src" data-ids="{{IDS AND MCP TOOL}}">{{SOURCE LABEL}}</span>
+          </div>
+          <div class="ask">
+            <p class="ask-lab">Proposed comment</p>
+            <p class="ask-text">{{COMMENT}}</p>
+            <p class="ask-status">{{STATUS: The review point is resolved. This comment reopens it. | The review point is open.}}</p>
+          </div>
+        </li>
+        <!-- END REPEAT -->
+      </ol>
+      <!-- If the binder has no proposed review points, use this line in place of the list. -->
+      <p class="none">No proposed review points.</p>
+
+      <hr class="divide">
+
+      <!-- Part 2. Outstanding information for this binder. Not numbered. -->
+      <div class="sec-head"><h2>Outstanding information</h2><span class="mtag">Section 2</span></div>
+      <p class="sec-note">Items that are already open on the binder. For information only. This review does not add or change them.</p>
+      <div class="info">
+        <ul>
+          <!-- One line for each item. Group the items by kind. Leave out a kind that has no items.
+               Show the title only. Put the id in data-id. Make the title a link only if Active returned a webUrl. -->
+          <li data-id="{{ID}}"><span class="kind">Review point</span> {{TITLE}}</li>
+          <li data-id="{{ID}}"><span class="kind">Client query</span> {{TITLE}}</li>
+          <li data-id="{{ID}}"><span class="kind">Internal note</span> {{TITLE}}</li>
+          <li data-id="{{ID}}"><span class="kind">Todo</span> {{TITLE}}</li>
+          <li data-id="{{ID}}"><span class="kind">For manager or partner</span> {{TITLE}}</li>
+          <!-- Incomplete workpapers are one line: the code and name of each workpaper. -->
+          <li data-ids="{{WORKPAPER IDS}}"><span class="kind">Incomplete workpapers</span> {{CODE NAME}}, {{CODE NAME}}</li>
+        </ul>
+        <!-- If the binder has no outstanding items, use this line in place of the list. -->
+        <p class="none">No outstanding items.</p>
+      </div>
+    </section>
+    <!-- END REPEAT -->
+
+    <!-- Cross-entity tab. Always the last section. Proposed review points only. -->
+    <section>
+      <p class="panel-head"><b>Cross-entity</b><br>Review points about two or more entities in the client group.</p>
+
+      <div class="sec-head"><h2>Proposed review points</h2><span class="mtag">Section 1</span></div>
+      <p class="sec-note">Each point is added to the binder that it shows.</p>
+      <ol class="points">
+        <!-- REPEAT: new review point. Same as a binder tab, plus the binder line. -->
+        <li class="card {{hi|me|lo}}" data-binder-id="{{BINDER ID}}">
+          <div class="c-meta">
+            <span class="num">{{NUMBER}}</span>
+            <span class="pill {{hi|me|lo}}">{{HIGH|MEDIUM|LOW}}</span>
+            <span class="stage">{{STAGE, for example Tax return}}</span>
+            <span class="c-where">{{WHERE}}</span>
+            <span class="c-amt">{{AMOUNT}}</span>
+          </div>
+          <h3 class="c-title">{{TITLE}}</h3>
+          <p class="c-binder">Add to {{BINDER NAME}}</p>
+          <div class="c-body">{{FINDING as HTML}}</div>
+          <div class="srcrow">
+            <span class="srclab">Source</span>
+            <span class="src" data-ids="{{IDS AND MCP TOOL}}">{{SOURCE LABEL}}</span>
+          </div>
+          <div class="ask">
+            <p class="ask-lab">Proposed review point</p>
+            <p class="ask-text">{{ASK}}</p>
+          </div>
+        </li>
+        <!-- END REPEAT -->
+      </ol>
+      <!-- If there are no cross-entity points, use this line in place of the list. -->
+      <p class="none">No cross-entity review points.</p>
+    </section>
+  </div>
+
+  <div class="reply">To add review points to the binders, reply in the chat with <code>all</code>, the point numbers (for example <code>1, 3, 5-7</code>) or <code>none</code>. The numbers run across all tabs. You can also ask to file this report in the binders.</div>
+
+  <footer>
+    <p><b>Read live from Active.</b> All figures come from Active for the binders in this report.</p>
+    <!-- REPEAT: one block for each binder that has checks not done, then one for the cross-entity reviewer (only for a cross-entity review). No ids. -->
+    <p><b>Checks not done &middot; {{ENTITY SHORT NAME | Cross-entity}}</b></p>
+    <ul>
+      <li>{{STAGE}} &middot; {{CHECK}} &middot; {{REASON}}</li>
+    </ul>
+    <!-- END REPEAT -->
+  </footer>
+</div>
+
+</body>
+</html>

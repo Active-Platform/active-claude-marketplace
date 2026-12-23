@@ -13,7 +13,7 @@ Companion reference skills, loaded the same way (via the Skill tool): data contr
 
 ## Servers and ids
 
-- One MCP server, keyed `active-mcp` in the plugin's `.mcp.json`, exposes the whole Active surface: Active core (`active-core-*`),
+- One MCP server, the plugin's bundled `active-mcp` server, exposes the whole Active surface: Active core (`active-core-*`),
   documents (`active-documents-*`), and workpapers (`active-workpapers-*`). The Microsoft 365
   connector separately supplies Outlook / SharePoint / Teams search + `read_resource`.
 - **Ids are opaque across resource domains.** Workpapers references document ids owned by the
@@ -44,10 +44,22 @@ Companion reference skills, loaded the same way (via the Skill tool): data contr
   may only set `Value` (a manual amount). `Field`/`External`/`ActiveSheet` are pointers to an Excel named
   range or another synced source (`isExcelLinked: true` on the record's reconciliation) — Excel owns those
   figures, so they are read-only here:
-  - **Never toggle a linked record to a manual value.** `records-apply` **hard-rejects** any
-    reconciliation write on a record whose current option is `Field`/`External`/`ActiveSheet`, and rejects
+  - **Never toggle a linked record to a manual value.** `records-apply` and `binders-attach` both
+    **hard-reject** any
+    reconciliation write on a record whose current option is `Field`/`External`/`ActiveSheet`, and reject
     a `reconciliationOption` other than `Value`. If a manual figure genuinely belongs there, unlink the
     field in the Workpapers UI first — don't force it.
+  - **Reconcile as you file.** When the document being attached evidences the account's balance, pass
+    `reconciliationOption: "Value"` and `reconciliationAmount` on the same
+    `active-workpapers-binders-attach` call. The ack adds `reconciliation` and, for an account parent,
+    `accountBalance` and `variance` (|amount| − |balance|); report a non-zero variance, don't adjust
+    the amount to hide it.
+  - **Attach never replaces an existing amount on its own.** A different existing amount refuses the
+    call and writes nothing, the document included. Show the user both figures, get an explicit yes,
+    then repeat with `replacesAmount` set to the existing amount — the figure the refusal gave, or
+    the record's `reconciliationAmount` when the replacement was planned and approved up front.
+    Never use `records-apply` to get round this refusal; use it to change an amount only when the
+    user asked for that change.
   - **A manual value must come from an external document/source** — e.g. the closing balance on an
     attached bank statement for the binder end date. **Never** copy it from the trial balance or the
     linked source-account figure: that is the number the reconciliation *validates*, so using it is
@@ -58,7 +70,9 @@ Companion reference skills, loaded the same way (via the Skill tool): data contr
 ## One record per account
 
 Documents attach to a **record** (a record supports many documents). Convention: reuse the
-existing per-account record; create a new record only when none is obvious. All filing goes
+existing per-account record; create a new record only when none is obvious. An existing
+reconciliation amount on that record is not a reason to create a new one: file on it, and the
+replacement prompt asks the user. All filing goes
 through `wp-intake-file` — no other skill writes records/documents (or internal-note attachments,
 the alternative home for context/correspondence with no account record).
 
@@ -319,7 +333,9 @@ paging/search idioms with the Active core (`active-*`) surfaces. What skills rel
   + `range`), not account/record/section arrays. Re-link on update (no un-link). The read side
   derives the matter's `account`/`section` through that record. To link a matter (or attach a
   document) to a source account **or** a section, use **`active-workpapers-binders-attach`** — it
-  resolves or creates the intermediary record (0 ⇒ create, 1 ⇒ use, >1 ⇒ 422 with candidates).
+  resolves or creates the intermediary record (0 ⇒ create, 1 ⇒ use, >1 ⇒ 422 with candidates). The
+  same call can reconcile that record: `reconciliationOption` (`Value` only), `reconciliationAmount`
+  and, only after the user approved replacing an existing amount, `replacesAmount`.
 - **Note type is two values.** A note is `ReviewPoint` (iff it requires an approver) or a plain
   `InternalNote`, on both create and read; queries have `noteType: null`. There are no other
   create-time presets.
