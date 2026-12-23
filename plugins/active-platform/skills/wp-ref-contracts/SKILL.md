@@ -159,6 +159,13 @@ Produced by `wp-intake-discover` (all anchors) — the single discovery artifact
     "recordId": "…",                          // set when an existing record is the target
     "createNewRecord": false                  // records are created as the default kind (no recordType)
   },
+  "reconciliation": {              // optional, record homes only — set when the opened document itself
+                                   // evidences the account's balance (e.g. a statement's closing
+                                   // balance); wp-intake-file then files it with binders-attach.
+    "amount": 12345.67,            // read from the document — never the trial-balance figure
+    "asAt": "…",                   // optional — the date the figure is struck at
+    "basis": "…"                   // where the figure is on the document (e.g. "closing balance, p.3")
+  },
   "relatedNoteId": "…",            // optional — the home is an EXISTING internal note: attach the
                                    // document to it via a message hyperlink (proposedTarget empty).
   "proposedNote": {                // optional — the home is a NEW internal note: create it, then attach
@@ -201,6 +208,12 @@ client-query epilogue stays exclusively in `wp-client-queries-query-advance`.
   "recordId": "…",
   "matterId": "…",                 // set for note targets (created-note / posted-to-note)
   "documentId": "…",
+  "reconciliation": {              // set when the attach also reconciled the record (from its ack)
+    "amount": 12345.67,
+    "previousAmount": 12000.00,    // only when an existing amount was replaced, after the user approved it
+    "accountBalance": 12345.67,    // account parents only — the account's trial-balance figure
+    "variance": 0.00               // account parents only — |amount| − |accountBalance|
+  },
   "inspection": { … },             // echoed from the FilingCandidate so the recap shows whether/
                                    // how the item was opened without re-deriving. See wp-ref-conventions.
   "note": "…"

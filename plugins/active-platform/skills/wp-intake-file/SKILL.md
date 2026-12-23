@@ -43,6 +43,16 @@ Per candidate, in two planned passes — plan everything, confirm once, then app
      **Confirm dedup from the list:** slim rows carry `documentIds:[…]` (S8) — if the candidate's
      `documentId` already appears in the target row's `documentIds`, mark `duplicateOfDocumentId`
      and plan a skip (report it; no `active-workpapers-workpaper-records-get` needed).
+     **Reconciling document:** when the candidate carries `reconciliation`, plan an
+     `active-workpapers-binders-attach` for it instead of a records-apply entry. Check the target
+     row's reconciliation in the search result first: if its option is `Field`/`External`/`ActiveSheet`
+     the amount cannot be set, so drop the candidate's `reconciliation` and plan it as an ordinary
+     record home. Do the same when the row's `status` is `Approved` or `Complete`: a signed-off
+     record still takes the document but not a new amount. If it already holds a different amount,
+     plan the attach as a replacement of that amount.
+     **One reconciling candidate per record:** when several candidates in the batch reconcile the
+     same record, keep `reconciliation` on the one struck at the binder end date (ask when unclear)
+     and plan the rest as ordinary record homes.
    - **Existing-note home** (`relatedNoteId`) — the note is the target matter; plan a matter
      update whose `postDocuments` carries the document (a `MeDocumentRef` — `{ documentId, name }`),
      with an optional `post` message. **Dedup:** check the note's conversation
@@ -68,15 +78,26 @@ Per candidate, in two planned passes — plan everything, confirm once, then app
    new — or note — existing vs new file-note) → action (attach / create-record / create-document /
    new-version / create-note / post-to-note / placeholder / skipped-duplicate) → **Opened?** (the
    candidate's `inspection` marker — `✓ <method>` when opened to confirm, `– metadata-only`
-   otherwise; `wp-ref-conventions` — confirm-by-opening). One
+   otherwise; `wp-ref-conventions` — confirm-by-opening). For a reconciling document the action reads
+   `attach + reconcile <amount>`, so the user approves the figure with the filing — add
+   `replacing <existing amount>` for a planned replacement, and `amount not set (Excel-linked)` or
+   `amount not set (record signed off)` where it was dropped. Say that confirming the batch approves each replacement shown. One
    confirmation for the whole batch.
-5. **Apply — two batched applies (plus one `active-workpapers-binders-attach` per account-scoped new note).**
-   - **One `active-workpapers-workpaper-records-apply`** for every record home: `updates[]` with
+5. **Apply — two batched applies, plus one `active-workpapers-binders-attach` per reconciling document
+   and per account-scoped new note.**
+   - **One `active-workpapers-workpaper-records-apply`** for every record home that carries no
+     `reconciliation`: `updates[]` with
      `attachDocuments` (each a `MeDocumentRef` `{ documentId, name }`; server-side **idempotent by
      `documentId`/`url`**) for existing records, `creates[]` (with `documents` inline) for new ones — a
-     create must link a section or an account. Set a reconciliation amount only as a **manual value**
-     sourced from the document itself (e.g. a bank statement's closing balance) — never toggle an
-     Excel-linked record or copy the trial-balance figure (`reconciliationOption` rules in conventions.md).
+     create must link a section or an account.
+   - **`active-workpapers-binders-attach`** once per record home that carries `reconciliation`: the
+     parent, `recordId` when step 2 resolved one (`newRecordName`, the candidate's title, whenever
+     step 2 planned a create),
+     `document: { documentId, name }`, `reconciliationOption: "Value"` and `reconciliationAmount`
+     (`reconciliationOption` rules in conventions.md). It files and reconciles in one call — no
+     records-apply after it. Send `replacesAmount` (the existing amount) only for a replacement the
+     user approved in step 4. Send reconciling attaches one at a time, never in parallel. Carry the ack's
+     `reconciliation`, `accountBalance` and `variance` into the artifact.
    - **One `active-workpapers-matters-apply`** for every note home: `creates[]` for `proposedNote`s
      (`kind='InternalNote'`, document inline as `postDocuments`) and `updates[]` of
      `{ matterId, post: "…", postDocuments: [{ documentId, name }] }` for existing notes. A
@@ -93,7 +114,8 @@ Per candidate, in two planned passes — plan everything, confirm once, then app
    the batch: candidate title → home (account/record — existing vs new — or note) → action →
    one-line reason (`rationale`, plus `confidence` when it was judgement-y) → **Opened?** (`✓ <method>`
    when the item was opened to confirm, `– metadata-only` otherwise — the `inspection` marker). Include
-   placeholders created and duplicates skipped. This is the "after" bookend to the step-4 confirm
+   placeholders created and duplicates skipped. For each reconciled account, give the amount set, the
+   account balance, the variance and any amount replaced. This is the "after" bookend to the step-4 confirm
    table — same shape, outcomes filled in — and is **not** a gate: no confirmation is requested
    (`wp-ref-conventions` — post-filing recap & confirm-by-opening). Close the recap with one review
    link per binder touched — the binder's `webUrl` plus the sub-screen that best shows the batch
@@ -105,6 +127,11 @@ Per candidate, in two planned passes — plan everything, confirm once, then app
 - A failed document create/upload → fall back one rung on the transfer ladder; if all rungs
   fail, emit a placeholder `FiledArtifact` with `action:"created-record"` for a
   `DocumentPlaceholder` record and say so.
+- **Attach refused over an existing reconciliation amount** — nothing was written, the document
+  included. Show the user both figures and repeat with `replacesAmount` only on an explicit yes
+  (`wp-ref-conventions`). On a no, when the refusal is for an Excel-linked record, or when the
+  attach is rejected because the record is approved or completed, repeat the attach without the
+  reconciliation params so the document is still filed, and say the amount was not set.
 - Never invent document ids; never attach across binders (`active-workpapers-matters-apply` /
   `active-workpapers-workpaper-records-apply` validate every linked id against the binder up front and
   reject the whole batch on a miss).

@@ -87,44 +87,15 @@ Stop and say so — precisely — rather than working around it. Report back the
 do have and that no `active-*` tool is among them. Do not guess ids, do not fall back to another
 source to fill the gap, and do not conclude the user's Active connection is broken: it is reachable
 from the main conversation or you would not have been spawned. What has failed is this worker's
-allowlist, which only grants a tool under the exact name its registration produces (see below). The
-parent can then resolve the binder itself or tell the user which override to add.
+`tools:` list: it names each Active tool under this plugin's own server, and a grant fires only on
+that exact name, so when Active reached the conversation some other way none of them match. The
+parent can then resolve the binder itself, or point the user to `wp-setup`, which checks for this and
+offers the fix.
 
-## How this allowlist names Active tools
+## Outlook, SharePoint and Teams
 
-The `tools:` list above names each Active tool as `mcp__plugin_active-platform_active-mcp__<tool>`,
-which is what this plugin's own bundled server produces. A grant fires only on that exact registered
-name: an unprefixed `<tool>` matches nothing, so there is no portable spelling to fall back on.
-
-That covers users whose Active surface came from the bundled server, and only them. A firm that
-connects Active as a Claude connector instead gets `mcp__<connector-id>__<tool>`, where the id varies
-per install and so cannot be named here — those workers receive **no** Active tools at all.
-
-The escape hatch for any such registration is a user/project/managed copy of this agent, which
-overrides the plugin's: copy `${CLAUDE_PLUGIN_ROOT}/agents/wp-discover.md` unchanged except the
-entries under `tools:`, and in them replace every `mcp__plugin_active-platform_active-mcp__` with the prefix
-that connection registers under. Keep the read-only tool names exactly as shipped — a
-whole-server `mcp__<server>__*` wildcard would hand this read-only worker that server's writes too.
-`wp-setup` offers to make this copy for you. The copy is **frozen**: a plugin update will not reach
-it, so it has to be rewritten after one.
-
-## Microsoft 365 correspondence search (opt-in)
-
-Out of the box this worker searches **Active Documents** only. To also sweep Outlook / SharePoint /
-Teams, add your firm's Microsoft 365 connector tools to the `tools:` allowlist above. The exact tool
-name depends on **how the connector is registered** (a sub-agent allowlist grants on an exact name, so
-the wrong prefix never fires):
-
-- **User- or org-connected** (your own `.mcp.json` / a Claude connector): tools are
-  `mcp__<server>__<tool>`, where `<server>` is that connection's id — so add
-  `mcp__<server>__outlook_email_search`, `…__sharepoint_search`, `…__sharepoint_folder_search`,
-  `…__chat_message_search`, `…__read_resource`, `…__get_me` (or a whole-server grant
-  `mcp__<server>__*`). The id varies per install, which is why it isn't hardcoded here.
-- **Bundled into this plugin** (a second server, say key `m365`, in the plugin's `.mcp.json`): tools are
-  the plugin-scoped `mcp__plugin_active-platform_m365__<tool>` — a stable name you *can* bake into this
-  allowlist (e.g. `mcp__plugin_active-platform_m365__*`), portable across every install.
-
-Without any of these the correspondence anchors (`queries` / `thread`, and group-wide widening) return
-nothing from those channels — consistent with the manifest-gated "degrade when a source is absent" rule.
-For the user/org-connected case, make the edit in a user/project/managed copy of this agent (which
-overrides the plugin's) so a plugin update won't clobber it.
+Out of the box this worker searches **Active Documents** only. When no Microsoft 365 search tool is
+in your `tools:` list, the correspondence anchors (`queries` / `thread`, and group-wide widening)
+return nothing from those channels — consistent with the manifest-gated "degrade when a source is
+absent" rule. Say in your return that those channels were not searched, rather than reporting them as
+empty.
